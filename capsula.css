@@ -1,0 +1,19 @@
+.chead{display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,3vw,30px);align-items:end;padding:clamp(10px,3vw,30px) 0 clamp(22px,4vw,36px)}
+.chead .n{font:400 clamp(90px,17vw,200px)/.72 var(--d);color:transparent;-webkit-text-stroke:1.5px var(--amber);letter-spacing:-.06em}
+.chead h1{font:400 clamp(26px,4.6vw,50px)/1.02 var(--d);letter-spacing:-.02em;margin:10px 0 10px;text-wrap:balance;max-width:17em}
+.chead p{margin:0;color:var(--mut);max-width:36em}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:start}
+.side{display:grid;gap:14px}
+.nextc{border-radius:18px;padding:22px;background:var(--paper);color:#0c1211}
+.nextc small{font:700 10.5px/1 var(--s);letter-spacing:.16em;text-transform:uppercase;color:#0d6d66}
+.nextc b{display:block;font:400 22px/1.1 var(--d);margin:10px 0 8px}
+.nextc p{margin:0 0 16px;font-size:14.5px;color:#40504e}
+.nextc .btn{width:100%;background:#0c1211;color:var(--paper);box-shadow:none}.nextc .btn:hover{background:#000}
+.nextc ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:#40504e}.nextc li::before{content:"✓ "}
+.ptitle{margin:clamp(40px,6vw,64px) 0 16px}
+.shut{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:clamp(22px,4vw,40px);border-radius:18px;background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+.shut .sleeve{width:clamp(110px,20vw,180px)}
+.shut b{font:400 clamp(20px,3vw,28px)/1.1 var(--d)}.shut p{margin:8px 0 0;color:var(--mut)}
+.shut .t{font:400 clamp(22px,3.4vw,32px)/1 var(--d);color:var(--amber);font-variant-numeric:tabular-nums;margin-top:14px}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.chead{grid-template-columns:auto 1fr;gap:12px;align-items:start;padding-bottom:18px}.chead .n{font-size:64px;line-height:.8;-webkit-text-stroke-width:1.2px}.chead h1{font-size:25px;margin:8px 0}.chead p{grid-column:1/-1;font-size:15.5px}.nextc b{font-size:21px}.nextc p{font-size:15.5px}.ptitle{margin-top:36px}.shut{grid-template-columns:96px 1fr;gap:14px;padding:16px;align-items:start}.shut .sleeve{width:96px}.shut b{font-size:19px}.shut p{font-size:14.5px}.shut .t{font-size:22px;margin-top:10px}}
