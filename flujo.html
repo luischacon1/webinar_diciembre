@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flujo del webinar · ICON</title>
+<meta name="claude:search" content="Mapa del recorrido de un asistente a un webinar de una escuela de negocio musical, del registro al directo: landing, grupo de WhatsApp, portal personal, dos cápsulas de vídeo, archivo encriptado y mensajes automáticos con botones. Incluye enlaces de vista previa a cada página y los textos de cada mensaje para montarlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="doc.css">
+<style>
+.pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.pg{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:var(--raised);border-radius:12px;padding:16px;text-decoration:none;transition:border-color .15s}
+.pg:hover{border-color:var(--brand)}
+.pg b{font:400 17px/1.15 var(--d)}
+.pg span{font-size:13.5px;color:var(--mut);line-height:1.45}
+.pg em{font-style:normal;font-size:13px;font-weight:700;color:var(--brand);margin-top:auto}
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl>li{position:relative;padding:0 0 22px 48px}
+.tl>li::before{content:attr(data-n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--brand);color:var(--on);display:grid;place-items:center;font:400 13px/1 var(--d)}
+.when{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.tl h3{margin:4px 0 8px;font-size:18px}
+.tl .who{font-size:13.5px;color:var(--mut);margin:0 0 10px}
+.wa{max-width:440px;background:#1f2c33;border-radius:4px 14px 14px 14px;overflow:hidden;font-size:15px;line-height:1.45;color:#e9edef;box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.wa .media{background:#2a3942;color:#aebac1;font-size:12.5px;padding:10px 12px;border-bottom:1px solid #2f3b43}
+.wa .txt{padding:10px 12px 8px;white-space:pre-line}
+.wa .b{display:flex;align-items:center;justify-content:center;gap:8px;border-top:1px solid #2f3b43;padding:11px;color:#53bdeb;font-weight:500}
+.wa .b svg{flex:none}
+@media(max-width:860px){.pages{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.pages{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top"><img src="img/logo.png" alt="ICON Music Business School" width="98" height="30"><span class="pill">Webinar · 28 dic · 19:00</span></header>
+
+ <span class="eyebrow">Para Loick</span>
+ <h1>Flujo del webinar: del registro al directo</h1>
+ <p class="lead">Las páginas que faltaban, ya hechas, y los mensajes de WhatsApp que las conectan. Las fechas, el número de WhatsApp, la contraseña y los enlaces están en <code>flujo.js</code>, en el bloque CONFIG.</p>
+
+ <section class="sec">
+  <span class="eyebrow">Páginas</span>
+  <h2>Vista previa (todo abierto, con el nombre de ejemplo)</h2>
+  <p class="mut" style="margin:0">Fuera de la vista previa, cada cápsula se abre sola en su fecha y el nombre llega en el enlace del portal: <code>portal.html?nombre=Luis</code>.</p>
+  <div class="pages">
+   <a class="pg" href="portal.html?nombre=Luis&preview"><b>Portal</b><span>Cuenta atrás, elegir asistente, contraseña, vídeo y ruta de cápsulas.</span><em>Abrir ›</em></a>
+   <a class="pg" href="capsula1.html?nombre=Luis&preview"><b>Cápsula 1</b><span>El mapa de la industria y el dinero de una canción. Pide el documento encriptado.</span><em>Abrir ›</em></a>
+   <a class="pg" href="capsula2.html?nombre=Luis&preview"><b>Cápsula 2</b><span>Por qué ahora. Lista prioritaria para las plazas del directo.</span><em>Abrir ›</em></a>
+   <a class="pg" href="archivo.html?nombre=Luis&preview"><b>Archivo encriptado</b><span>Qué lleva el kit, cuenta atrás y contraseña para abrirlo.</span><em>Abrir ›</em></a>
+  </div>
+ </section>
+
+ <section class="sec">
+  <span class="eyebrow">Mensajes de WhatsApp</span>
+  <h2>Recorrido completo, con los botones de cada mensaje</h2>
+  <p class="mut" style="margin:0">Plantillas desde el número de ICON en HubSpot. Botones de enlace y de respuesta rápida, como los de UDIA. Textos en borrador.</p>
+  <ol class="tl" id="tl"></ol>
+ </section>
+</div>
+<footer class="foot"><div class="wrap"><span>ICON Music Business School · flujo del webinar</span><span>Borrador para revisión</span></div></footer>
+
+<script>
+{
+const LINK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v7H3V3h7"/></svg>';
+const REPLY='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 5 5v6"/></svg>';
+const L=t=>({t,i:LINK}), R=t=>({t,i:REPLY});
+const M=[
+ {w:'Al registrarse (landing)',h:'Página de gracias: entra al grupo',who:'Landing → botón al grupo de WhatsApp. Ya está hecho.',m:null},
+ {w:'+5 min si no ha entrado al grupo',h:'Recordatorio con vídeo',who:'WhatsApp individual · vídeo corto de Luis pidiendo que entre',m:{media:'Vídeo de Luis · 30-50 s',txt:'Hola {{nombre}}, veo que te has apuntado al directo del 28, pero todavía te falta el paso más importante: entrar al grupo de WhatsApp.\nAhí es donde te llega el enlace del directo.',b:[L('Entrar al grupo'),R('Ya he entrado')]}},
+ {w:'+15 min si sigue fuera',h:'Segundo aviso',who:'WhatsApp individual',m:{txt:'Hola {{nombre}}, sigues fuera del grupo.\nAhí es donde te llega:\n• el enlace del directo el lunes 28 a las 19:00\n• las dos cápsulas antes del directo\n• la contraseña del kit',b:[L('Entrar al grupo')]}},
+ {w:'Al responder «Ya he entrado» o al entrar',h:'Su portal personal',who:'WhatsApp individual · enlace con su nombre',m:{media:'Vídeo de Luis · 50 s',txt:'Ya estás dentro, {{nombre}}.\nEste es tu portal: ahí reservas tu asistente de IA y ves las dos cápsulas antes del directo.',b:[L('Abrir mi portal')]}},
+ {w:'18 dic · 19:00',h:'Se abre la cápsula 1',who:'Grupo + WhatsApp individual',m:{txt:'{{nombre}}, ya tienes abierta la cápsula 1: el mapa de la industria musical y el camino del dinero de una canción.\nAl terminarla, pide el documento encriptado. Es gratis.',b:[L('Ver la cápsula 1')]}},
+ {w:'Cuando escribe «quiero el documento encriptado»',h:'Respuesta automática con el archivo',who:'WhatsApp individual · respuesta automática',m:{txt:'Aquí lo tienes. La contraseña la doy en el directo del lunes 28 a las 19:00.\nP. D.: si aún no has reservado tu asistente, está en tu portal.',b:[L('Abrir el archivo'),L('Mi portal')]}},
+ {w:'26 dic · 19:00',h:'Se abre la cápsula 2',who:'Grupo + WhatsApp individual',m:{txt:'Ya está abierta la cápsula 2, {{nombre}}: por qué este es el momento de la industria musical.\nMírala antes del lunes. Al final te cuento algo del directo.',b:[L('Ver la cápsula 2')]}},
+ {w:'Cuando pide plaza en la lista prioritaria',h:'Confirmación + aviso a comerciales',who:'WhatsApp individual · y se asigna a un closer en HubSpot',m:{txt:'Hecho, {{nombre}}: estás en la lista prioritaria.\nEn el directo, cuando abramos plazas, te escribimos antes que a nadie.',b:[]}},
+ {w:'28 dic · 12:00',h:'Hoy es el directo',who:'Grupo + WhatsApp individual',m:{txt:'Hoy a las 19:00, {{nombre}}. Te explico de dónde sale el dinero en la música y cómo llevarte tu parte en 2027.\nTen a mano tu portal: al final doy la contraseña.',b:[L('Mi portal')]}},
+ {w:'28 dic · 18:00',h:'Empezamos en una hora',who:'Grupo + WhatsApp individual',m:{txt:'¡Empezamos en una hora!\nHoy a las 19:00 te cuento de dónde sale el dinero en la música. Y al final, la contraseña del kit y de tu asistente.',b:[L('Entrar al directo')]}},
+ {w:'28 dic · 19:00',h:'Ya estamos en directo',who:'Grupo + WhatsApp individual · imagen de Luis con «¡Ya estamos en directo!»',m:{media:'Imagen · ¡YA ESTAMOS EN DIRECTO!',txt:'YA ESTAMOS EN DIRECTO\n{{nombre}}, el directo ya ha empezado.',b:[L('Entrar al directo')]}},
+];
+document.getElementById('tl').innerHTML=M.map((x,i)=>`<li data-n="${i+1}"><span class="when">${x.w}</span><h3>${x.h}</h3><p class="who">${x.who}</p>${x.m?`<div class="wa">${x.m.media?`<div class="media">${x.m.media}</div>`:''}<div class="txt">${x.m.txt}</div>${x.m.b.map(b=>`<div class="b">${b.i}${b.t}</div>`).join('')}</div>`:''}</li>`).join('');
+}
+</script>
+</body>
+</html>

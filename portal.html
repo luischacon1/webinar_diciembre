@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu portal · ICON</title>
+<meta name="claude:search" content="Portal personal de un asistente a un webinar de una escuela de negocio musical. Muestra una acreditación con su nombre y la cuenta atrás al directo, deja elegir y reservar uno de seis asistentes de inteligencia artificial bajo un foco de escenario, y enlaza las cápsulas previas en forma de entradas. Diseño oscuro y cálido, con luces de concierto.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flujo.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(24px,6vw,80px);align-items:center;padding:clamp(18px,4vw,44px) 0 clamp(50px,8vw,100px)}
+.hero h1{font:400 clamp(40px,7vw,84px)/.94 var(--d);letter-spacing:-.03em;margin:14px 0 18px}
+.hero p{margin:0;font-size:17px;color:var(--mut);max-width:27em}
+/* acreditación */
+.passw{position:relative;justify-self:center;width:min(100%,300px);padding-top:70px}
+.passw::before{content:"";position:absolute;left:50%;top:-120px;width:34px;height:210px;translate:-50% 0;background:repeating-linear-gradient(180deg,var(--brand) 0 26px,#2b958e 26px 52px);border-radius:0 0 4px 4px;rotate:2deg;transform-origin:bottom}
+.pass{position:relative;rotate:2.5deg;border-radius:18px;background:var(--paper);color:#0c1211;padding:44px 20px 0;overflow:hidden;box-shadow:0 40px 70px -30px #000,0 0 0 1px rgba(0,0,0,.2)}
+.pass::before{content:"";position:absolute;left:50%;top:14px;width:54px;height:12px;border-radius:999px;translate:-50% 0;background:var(--bg);box-shadow:inset 0 2px 4px #000}
+.pass.live{background:var(--live);color:#fff}
+.pass .k{display:flex;justify-content:space-between;align-items:center;font:700 10.5px/1 var(--s);letter-spacing:.18em;text-transform:uppercase}
+.pass .k span:last-child{padding:5px 8px;border-radius:999px;background:#0c1211;color:var(--paper)}
+.pass.live .k span:last-child{background:#fff;color:var(--live)}
+.pass .aad{margin:14px 0 0;border-bottom:2px solid currentColor;padding-bottom:10px}
+.pass .aad b{display:block;font:400 clamp(74px,24vw,104px)/.82 var(--d);letter-spacing:-.04em}
+.pass .aad span{display:block;margin-top:8px;font:700 10.5px/1 var(--s);letter-spacing:.24em;text-transform:uppercase;opacity:.75}
+.pass .nm{font:400 clamp(26px,8vw,36px)/1 var(--d);letter-spacing:-.02em;margin:14px 0 4px;overflow-wrap:anywhere}
+.pass .ev{font-size:13.5px;line-height:1.35;opacity:.75;margin:0 0 16px}
+.pass .cd{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px dashed rgba(0,0,0,.25);border-bottom:2px dashed rgba(0,0,0,.25);padding:12px 0;margin:0 -4px}
+.pass .cd div{text-align:center}.pass .cd b{display:block;font:400 26px/1 var(--d);font-variant-numeric:tabular-nums}.pass .cd small{font:700 9px/1 var(--s);letter-spacing:.14em;opacity:.6}
+.pass .btn{width:100%;margin:4px 0 0;background:#fff;color:var(--live);box-shadow:none}
+.pass .code{height:46px;margin:14px -20px 0;background:repeating-linear-gradient(90deg,#0c1211 0 2px,transparent 2px 5px,#0c1211 5px 9px,transparent 9px 11px,#0c1211 11px 12px,transparent 12px 17px);opacity:.85}
+.pass.live .code{filter:invert(1)}
+.pass.live .ev{opacity:1!important;color:#fff;font-weight:500}.pass.live .aad span{opacity:1}
+/* asistentes */
+.ag{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(18px,4vw,44px);align-items:start;margin-top:26px}
+.lineup{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.lu{display:grid;grid-template-columns:30px 44px 1fr auto;align-items:center;gap:12px;width:100%;padding:12px 8px;border:0;border-bottom:1px solid var(--line2);background:none;text-align:left;cursor:pointer;transition:background .15s,padding .15s}
+.lu:hover{background:rgba(225,245,242,.04)}
+.lu i{font:700 12px/1 var(--s);color:var(--faint);font-style:normal}
+.lu img{width:44px;height:44px;object-fit:contain}
+.lu b{display:block;font:400 clamp(20px,2.6vw,26px)/1.05 var(--d)}.lu small{color:var(--mut);font-size:13px}
+.lu em{font:700 10px/1 var(--s);letter-spacing:.14em;font-style:normal;color:var(--brand);opacity:0}
+.lu[aria-pressed=true]{background:rgba(225,245,242,.06);padding-left:14px}.lu[aria-pressed=true] b{color:var(--brand)}
+.lu.res em{opacity:1}
+.card{border-radius:22px;background:var(--panel);box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.stage{position:relative;height:clamp(240px,30vw,330px);display:grid;place-items:end center;overflow:hidden;background:#0a0c0c}
+.stage::before{content:"";position:absolute;inset:0;background:
+ conic-gradient(from 168deg at 50% -18%,transparent 0deg,rgba(40,120,160,.5) 8deg,rgba(225,245,242,.28) 12deg,rgba(53,179,170,.42) 17deg,transparent 24deg);filter:blur(14px)}
+.stage::after{content:"";position:absolute;left:18%;right:18%;bottom:7%;height:13%;border-radius:50%;background:radial-gradient(closest-side,rgba(225,245,242,.3),transparent)}
+.stage img{position:absolute;z-index:1;left:50%;bottom:6%;translate:-50% 0;height:82%;width:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.55))}
+.stage img.sw{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:translateY(16px) scale(.86);opacity:0}}
+.top .when{display:none}
+.info{padding:clamp(18px,3vw,28px)}
+.info .tag{display:inline-block;font:700 10.5px/1 var(--s);letter-spacing:.16em;color:var(--on);background:var(--brand);padding:6px 9px;border-radius:999px;margin-bottom:12px}
+.info h3{font:400 clamp(28px,4.2vw,40px)/1 var(--d);letter-spacing:-.02em;margin:0 0 4px}
+.info .role{color:var(--mut);margin:0 0 16px}
+.info ul{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:9px}
+.info li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:15px}.info li::before{content:"♪";color:var(--amber)}
+.info .for{font-size:13.5px;color:var(--mut);margin:12px 0 18px}.info .for b{color:var(--ink);font-weight:500}
+.info .fine{font-size:12.5px;color:var(--mut);margin:10px 0 0}
+.pw{display:flex;gap:8px;margin-top:14px}
+.pw input{flex:1;height:52px;border-radius:999px;border:1px solid var(--line2);background:#0a0c0c;padding:0 20px;font-size:16px;outline:none;letter-spacing:.06em}
+.pw input:focus{border-color:var(--brand)}
+.swipe{display:none;font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.sec{padding-top:clamp(64px,9vw,120px)}
+.two{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(20px,5vw,60px);align-items:center}
+@media(max-width:860px){.hero,.two{grid-template-columns:1fr}.hero{gap:8px;padding-top:6px}.hero h1{font-size:clamp(38px,11.5vw,54px);margin:10px 0 12px}.hero p{font-size:16px}.passw{padding-top:58px;width:min(100%,290px)}.passw::before{top:-6px;height:84px}.stage{height:250px}.info li{font-size:15.5px}.ag{grid-template-columns:1fr}
+ .lineup{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border:0;gap:8px;margin-right:-18px;padding-right:18px;scrollbar-width:none}
+ .lineup li{flex:0 0 auto;scroll-snap-align:start}.lu{grid-template-columns:36px auto;gap:8px;padding:8px 14px 8px 8px!important;border:1px solid var(--line2);border-radius:999px}.lu i,.lu small,.lu em{display:none}.lu img{width:36px;height:36px}.lu b{font-size:16px}
+ .lu[aria-pressed=true]{border-color:var(--brand);background:rgba(53,179,170,.14)}.lu.res b::after{content:' ✓'}.swipe{display:block}.lu{min-height:52px}}
+@media(max-width:460px){.pw{flex-direction:column}.pw input{flex:none;width:100%;height:54px;text-align:center}.pw .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top" id="top"></header>
+
+ <section class="hero">
+  <div><span class="eyebrow">Tu portal</span><h1 id="hi">Bienvenido</h1><p>Aquí tienes todo lo que necesitas para el directo y cómo llegar lo más preparado posible.</p></div>
+  <div class="passw"><div class="pass" id="pass"></div></div>
+ </section>
+
+ <section id="asistentes">
+  <span class="eyebrow">Tu regalo del directo</span>
+  <h2 class="h2">Elige a tu asistente de inteligencia artificial</h2>
+  <p class="lead">Para sacar partido al momento que vive la industria, hemos creado un asistente de IA para cada profesión: una extensión de ti que trabaja contigo en lo que más tiempo te quita. Reserva el tuyo ahora; solo lo recibes si vienes al directo, donde daré la contraseña.</p>
+  <div class="ag">
+   <div><ul class="lineup" id="lineup"></ul><p class="swipe">Desliza para ver los 6 ›</p></div>
+   <div class="card"><div class="stage"><img id="big" src="img/agentes/vera.png" alt="" width="640" height="640"></div><div class="info" id="info"></div></div>
+  </div>
+ </section>
+
+ <section class="sec two">
+  <div><span class="eyebrow">Cómo funciona tu portal</span><h2 class="h2">Mira este vídeo de <span class="t-brand">3 minutos</span></h2><p class="lead">Te explico qué vas a ver en el directo, qué hace tu asistente y por qué conviene ver antes las dos cápsulas.</p></div>
+  <div class="player" id="v"></div>
+ </section>
+
+ <section class="sec">
+  <span class="eyebrow">Antes del directo</span>
+  <h2 class="h2">Llega preparado: dos cápsulas y el directo</h2>
+  <p class="lead" style="margin-bottom:22px">Cada cápsula se abre en su fecha. Míralas antes del lunes 28: te lo pondrán mucho más fácil en el directo.</p>
+  <div class="prog" id="prog"></div>
+ </section>
+
+ <footer class="foot"><a href="https://iconmbs.com/aviso-legal">Aviso legal</a><a href="https://iconmbs.com/politica-de-privacidad">Privacidad y cookies</a><br>ICON Entertainment Education, S.L. · NIF B88780994 · C/ Princesa 20, 28008 Madrid.</footer>
+</div>
+
+<script src="flujo.js"></script>
+<script>
+{
+const I=window.ICON,C=I.CONFIG,$=id=>document.getElementById(id),esc=I.esc;
+I.top($('top'));
+$('hi').innerHTML=I.nombre?`Hola, <span class="t-brand">${esc(I.nombre)}</span>.<br>Este es tu portal`:'Este es<br>tu portal';
+
+/* acreditación */
+let last='';
+const AAD='<div class="aad"><b>AAD</b><span>Acceso al directo</span></div>';
+I.every(()=>{
+  const e=I.estado(), nm=esc(I.nombre||'Invitado');
+  if(e==='antes'){
+    if(last!=='antes'){$('pass').className='pass';$('pass').innerHTML=`<div class="k"><span>ICON · Pase</span><span>Gratis</span></div>${AAD}<div class="nm">${nm}</div><p class="ev">De dónde sale el dinero en la música<br>Lunes 28 de diciembre · 19:00 (España)</p><div class="cd" id="cd"></div><div class="code"></div>`}
+    const p=I.parts(C.directoISO);$('cd').innerHTML=[[p.d,'DÍAS'],[p.h,'HORAS'],[p.m,'MIN'],[p.s,'SEG']].map(([v,l])=>`<div><b>${I.pad(v)}</b><small>${l}</small></div>`).join('');
+  }else if(e!==last){
+    $('pass').className='pass'+(e==='directo'?' live':'');
+    $('pass').innerHTML=e==='directo'
+     ?`<div class="k"><span>ICON · Pase</span><span>En directo</span></div>${AAD}<div class="nm">${nm}</div><p class="ev">Empezó a las 19:00 (España). Entra y te pones al día.</p><a class="btn" href="${esc(C.salaDirecto||'#')}">Entrar ahora a la sala</a><div class="code"></div>`
+     :`<div class="k"><span>ICON · Pase</span><span>Terminado</span></div>${AAD}<div class="nm">${nm}</div><p class="ev">El directo ha terminado. Si estuviste, ya tienes la contraseña: úsala abajo para recibir tu asistente.</p><div class="code"></div>`;
+  }
+  last=e;
+});
+
+/* asistentes */
+const AG=[
+ {id:'vera',n:'Vera',r:'Asistente para artistas',a:['Te monta el plan de lanzamiento de tu canción','Escribe tu bio y tu pitch a playlists y medios','Te dice qué cobrar y dónde reclamarlo'],p:'artistas, bandas y cantautores'},
+ {id:'leo', n:'Leo', r:'Asistente para productores',a:['Prepara el split sheet de cada sesión','Calcula tu parte de royalties','Redacta tu propuesta de tarifas para artistas'],p:'productores, beatmakers y compositores'},
+ {id:'max', n:'Max', r:'Asistente para managers',a:['Ordena el plan de carrera de tu artista','Revisa ofertas y prepara la negociación','Lleva el presupuesto y el calendario del año'],p:'managers y equipos de artista'},
+ {id:'gala',n:'Gala',r:'Asistente para promotores',a:['Monta el presupuesto de un concierto','Calcula el punto de equilibrio de cada fecha','Redacta ofertas a artistas y agencias'],p:'promotores, salas y festivales'},
+ {id:'iris',n:'Iris',r:'Asistente de sello y marketing',a:['Planifica la campaña de un lanzamiento','Crea el calendario de contenido','Prepara anuncios y notas de prensa'],p:'sellos, marketing y comunicación'},
+ {id:'dani',n:'Dani',r:'Asistente de derechos y editorial',a:['Te guía para registrar tus obras','Explica qué cobra cada entidad de gestión','Detecta dinero que tienes sin reclamar'],p:'autores, editoriales y abogados'},
+];
+let sel='vera',res=null;
+try{res=localStorage.getItem('icon_asistente');if(AG.some(a=>a.id===res))sel=res;else res=null}catch(_){}
+function paint(){
+  const sx=$('lineup').scrollLeft;
+  $('lineup').innerHTML=AG.map((a,i)=>`<li><button class="lu ${a.id===res?'res':''}" type="button" data-id="${a.id}" aria-pressed="${a.id===sel}"><i>0${i+1}</i><img src="img/agentes/${a.id}.png" alt="" loading="lazy"><span><b>${a.n}</b><small>${a.r.replace('Asistente ','').replace(/^./,c=>c.toUpperCase())}</small></span><em>RESERVADO</em></button></li>`).join('');
+  $('lineup').scrollLeft=sx;
+  const a=AG.find(x=>x.id===sel),big=$('big');
+  if(!big.src.endsWith(a.id+'.png')){big.src=`img/agentes/${a.id}.png`;big.classList.remove('sw');void big.offsetWidth;big.classList.add('sw')}
+  big.alt='Personaje de '+a.n;
+  const mine=res===a.id;
+  $('info').innerHTML=`${mine?'<span class="tag">RESERVADO · ES TUYO</span>':''}<h3>${a.n}</h3><p class="role">${a.r}</p>
+   <ul>${a.a.map(x=>`<li>${x}</li>`).join('')}</ul><p class="for">Ideal para <b>${a.p}</b>.</p>`
+   +(mine
+    ?`<b>Recibe tu asistente</b><form class="pw" id="pw" autocomplete="off"><input id="pw-in" type="text" placeholder="Contraseña del directo" aria-label="Contraseña del directo" autocapitalize="characters" spellcheck="false"><button class="btn" type="submit">Recibir</button></form><p class="msg" id="msg" role="status"></p><p class="fine">La contraseña se da durante el directo. Para cambiar de asistente, elige otro en la lista.</p>`
+    :`<button class="btn" id="reservar" type="button">${res?'Cambiar a '+a.n:'Reservar a '+a.n}</button><p class="fine">Te lo entregamos listo para trabajar, sin instalar nada.</p>`);
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.lu');if(t){sel=t.dataset.id;paint();return}
+  if(e.target.id==='reservar'){res=sel;try{localStorage.setItem('icon_asistente',sel)}catch(_){};paint()}
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='pw')return;e.preventDefault();
+  const v=$('pw-in').value.trim().toUpperCase(),m=$('msg');
+  if(v!==C.password.toUpperCase()){m.className='msg bad';m.textContent=v?'Esa no es la contraseña. Se da durante el directo.':'La contraseña se da durante el directo.';return}
+  m.className='msg good';m.innerHTML=C.asistenteUrl?`Correcto. <a href="${esc(C.asistenteUrl)}">Abre aquí tu asistente ›</a>`:'Correcto. Tu asistente está listo.';
+});
+paint();
+I.player($('v'),C.videoPortal,'portal (3 min)','Tu vídeo ya ha empezado');
+I.programa($('prog'),null);I.help();
+}
+</script>
+</body>
+</html>

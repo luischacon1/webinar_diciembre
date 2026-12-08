@@ -29,3 +29,41 @@ Todo se configura en el bloque `CONFIG`, al principio del `<script>` del final d
 - [ ] Foto de Luis en un evento de ICON: ahora es un recuadro de marcador en la galería de la bio.
 - [ ] Duración real del webinar: el evento de Google Calendar está puesto de 19:00 a 20:00.
 - [ ] Kit ICON 2027 (Mapa del dinero de la música y checklist «¿Estás cobrando todo lo que generas?»): se promete en `#listo` y hay que tenerlo listo para el directo.
+
+
+## Páginas del recorrido posterior al registro
+
+Además de la landing, el repo incluye las páginas que la persona ve entre el registro y el directo. Son estáticas y comparten `flujo.css`, `capsula.css` y `flujo.js`.
+
+| Página | Qué es |
+| --- | --- |
+| `portal.html?nombre=Luis` | Portal personal: pase «AAD» con su nombre y cuenta atrás, elegir y reservar uno de los 6 asistentes de IA, vídeo explicativo y programa (cápsula 1, cápsula 2 y directo) |
+| `capsula1.html` | Cápsula 1. Al terminar, botón de WhatsApp para pedir el documento encriptado |
+| `capsula2.html` | Cápsula 2. Al terminar, botón de WhatsApp para entrar en la lista prioritaria |
+| `archivo.html` | Documento encriptado (jukebox). Se abre con la contraseña del directo |
+| `flujo.html` | Guía interna: vista previa de las cuatro páginas y los 11 mensajes de WhatsApp con sus botones |
+
+- El nombre llega por la URL (`?nombre=`) y se guarda en el navegador, así que los enlaces de WhatsApp al portal deben llevarlo.
+- Añadir `&preview` a cualquier URL abre todo sin esperar a las fechas. Sirve para revisar.
+- Cada cápsula se abre sola en su fecha. El pase y la cabecera cambian solos a «en directo» y a «terminado».
+
+### Pendiente en `flujo.js` (bloque `CONFIG`)
+
+- [ ] `salaDirecto`: enlace de la sala del directo.
+- [ ] `videoPortal`, `videoCapsula1`, `videoCapsula2`: URL de embed de cada vídeo. Vacío = hueco «Vídeo pendiente».
+- [ ] `kitUrl` y `asistenteUrl`: descarga del kit y entrega del asistente.
+- [ ] `whatsappICON`: número que recibe «quiero el documento» y «quiero mi plaza».
+- [ ] `password`: ahora se compara en el navegador y cualquiera puede leerla en el código. Antes de publicar, validarla en servidor y servir el kit solo si es correcta.
+- [ ] Fechas de apertura de las cápsulas (`capsula1ISO`, `capsula2ISO`) si cambian.
+
+### Pendiente de conexión con la landing
+
+- [ ] En `#listo`, o en el WhatsApp de bienvenida, enlazar a `portal.html?nombre={{nombre}}`.
+- [ ] Automatizaciones de WhatsApp en HubSpot: los textos y botones están en `flujo.html`. Las plantillas con botones necesitan aprobación de Meta.
+
+## Documentos del proyecto
+
+- Mapa del proyecto con los pendientes (Whiteboard): https://claude.ai/artifact/DaTjjX2Y2rcCe6UhBWBh3s
+- Borradores por revisar (guiones, emails, asistentes, kit, directo, oferta): https://claude.ai/artifact/NKk9gV67Tu1v8T4ivrqzx5
+
+Estos dos enlaces son privados de Luis hasta que los comparta.

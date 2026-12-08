@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cápsula 2 · ICON</title>
+<meta name="claude:search" content="Segunda cápsula de vídeo previa a un webinar de una escuela de negocio musical: por qué la industria vive su mejor momento. Tras el vídeo, la persona solicita por WhatsApp su plaza en la lista prioritaria de la formación. Diseño oscuro y cálido con luces de concierto, el paso siguiente junto al vídeo y el programa en forma de entradas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flujo.css"><link rel="stylesheet" href="capsula.css">
+</head>
+<body>
+<div class="wrap">
+ <header class="top" id="top"></header>
+ <section class="chead"><span class="n" aria-hidden="true">2</span><div><span class="eyebrow">Cápsula 2 de 2</span><h1>Por qué 2027 es el mejor año para intentar vivir de la música</h1><p>Lo que está pasando ahora mismo en la industria, con datos, y lo que significa para ti en 2027.</p></div></section>
+ <div id="body"></div>
+ <h2 class="h2 ptitle" style="font-size:clamp(20px,3vw,26px)">Todo lo que necesitas antes del directo</h2>
+ <div class="prog" id="prog"></div>
+ <footer class="foot">Directo el lunes 28 de diciembre a las 19:00 (hora de España) · ICON © 2026</footer>
+</div>
+<script src="flujo.js"></script>
+<script>
+{
+const I=window.ICON,C=I.CONFIG,$=id=>document.getElementById(id);
+I.top($('top'));
+if(I.abierta('capsula2')){
+  $('body').innerHTML=`<div class="cgrid"><div class="player" id="v"></div><aside class="side"><div class="nextc"><small>Solo si ya has visto la cápsula entera</small><b>En el directo abrimos plazas. Muy pocas.</b><p>La lista prioritaria evita que te quedes fuera por llegar tarde.</p><a class="btn" href="${I.wa('Hola, quiero mi plaza en la lista prioritaria del directo')}">${I.WA}Solicitar mi plaza</a><ul><li>Gratis</li><li>Sin compromiso</li></ul></div></aside></div>`;
+  I.player($('v'),C.videoCapsula2,'cápsula 2');
+}else{
+  $('body').innerHTML=`<div class="shut">${I.sleeve(2,true)}<div><b>Esta cápsula todavía no está abierta</b><p>Se abre el ${I.fecha(C.capsula2ISO)} a las 19:00. Te avisamos por WhatsApp.</p><div class="t" id="t"></div></div></div>`;
+  I.every(()=>{const p=I.parts(C.capsula2ISO);$('t').textContent=`${p.d}d ${I.pad(p.h)}h ${I.pad(p.m)}m ${I.pad(p.s)}s`});
+}
+I.programa($('prog'),'capsula2');I.help();
+}
+</script>
+</body>
+</html>
