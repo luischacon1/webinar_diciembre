@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webinar De dónde sale el dinero en la música · ICON</title>
+<meta name="claude:search" content="Landing de registro para un webinar gratuito en directo de una escuela de negocio musical. La persona deja su nombre, su WhatsApp y su email en un formulario de tres pasos y llega a una página de confirmación que le pide entrar en un grupo de WhatsApp. Diseño oscuro con acento turquesa, cuenta atrás y foto del ponente. Página de captación, funnel de webinar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directo, de tú, frases cortas; ICON premium, nunca corporativo
+   IDEA: la estructura de la landing de clase en directo, paso a paso, con la marca ICON
+   PICTURE: Luis en escenario con luz cálida, recortado y fundido con el fondo
+   COLOUR+TYPE: Mellow Dark #0a0a0b, Off-White #d9d9d9, Turquesa #32a099 como único acento; Archivo Black + Space Grotesk
+   LAYOUT: hero a dos columnas (texto+form / foto), tarjetas de contenido, bio, footer; vista #gracias aparte */
+:root{color-scheme:dark;--bg:#0a0a0b;--raised:#232223;--sunk:#000;--ink:#d9d9d9;--mut:#9a9a9b;--faint:#5a595a;--line:#2e2d2e;--brand:#32a099;--brand-h:#2b8a84;--on:#0a0a0b;--err:#f08a8a;--d:"Archivo Black","Arial Black",Impact,sans-serif;--s:"Space Grotesk","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--s);overflow-x:clip;-webkit-font-smoothing:antialiased;
+ background-image:linear-gradient(rgba(217,217,217,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(217,217,217,.035) 1px,transparent 1px);background-size:48px 48px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,16px)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.view[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* ===== ANIMACIONES ===== */
+.sp{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--brand-h),var(--brand));box-shadow:0 0 12px rgba(50,160,153,.7);z-index:50;pointer-events:none}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes hlin{from{clip-path:inset(0 100% 0 0 round 10px)}to{clip-path:inset(0 0 0 0 round 10px)}}
+@keyframes phin{from{opacity:0;transform:translateX(30px) scale(1.05)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes sweep{0%,60%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(260%) skewX(-20deg)}}
+@keyframes pick{50%{transform:scale(1.025)}}
+.anim .hero .hd>*,.anim .hero .stat,.anim .hero .cap,.anim #formslot{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+.anim .hero .hd>:nth-child(1){animation-delay:.05s}.anim .hero .hd>:nth-child(2){animation-delay:.15s}.anim .hero .hd>:nth-child(3){animation-delay:.25s}.anim .hero .hd>:nth-child(4){animation-delay:.35s}.anim .hero .hd>:nth-child(5){animation-delay:.55s}.anim .hero .hd>:nth-child(6){animation-delay:.65s}
+.anim .hero .stat{animation-delay:.75s}.anim .hero .cap{animation-delay:.85s}.anim #formslot{animation-delay:.95s}
+.anim .hero h1 .hl{animation:hlin .7s cubic-bezier(.7,0,.2,1) both}.anim .hero h1 .hl.a{animation-delay:.8s}.anim .hero h1 .hl.b{animation-delay:1.05s}
+.anim .photo{animation:phin 1s cubic-bezier(.2,.8,.2,1) .3s both}
+.anim .tag{animation:up .7s 1.1s both,float 5s ease-in-out 2s infinite}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn svg{transition:transform .2s}.btn:hover svg{transform:translateX(3px)}
+.anim #b1::after,.anim #b2::after,.anim .ctaband .btn::after,.anim .fcta .btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:sweep 3.4s ease-in-out 2s infinite;pointer-events:none}
+.anim .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1) var(--dl,0s),transform .8s cubic-bezier(.2,.8,.2,1) var(--dl,0s)}
+.anim .rv.in{opacity:1;transform:none}
+.anim .step .opt{animation:up .45s cubic-bezier(.2,.8,.2,1) both}
+.anim .step .opt:nth-of-type(2){animation-delay:.08s}.anim .step .opt:nth-of-type(3){animation-delay:.16s}.anim .step .opt:nth-of-type(4){animation-delay:.24s}
+.anim .step .opt:has(input:checked){animation:pick .35s ease-out}
+.cd b{display:inline-block}
+.anim #gracias>*{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+.anim #gracias>:nth-child(3){animation-delay:.1s}.anim #gracias>:nth-child(4){animation-delay:.2s}.anim #gracias>:nth-child(5){animation-delay:.32s}.anim #gracias>:nth-child(7){animation-delay:.6s}.anim #gracias>:nth-child(8){animation-delay:.7s}
+.anim #gracias .wa{animation:up .6s cubic-bezier(.2,.8,.2,1) .45s both,nudge 2.4s ease-in-out 1.6s infinite,ring 2.4s ease-out 1.6s infinite}
+@keyframes ring{0%{box-shadow:0 14px 44px -12px rgba(50,160,153,.85),0 0 0 0 rgba(50,160,153,.55)}100%{box-shadow:0 14px 44px -12px rgba(50,160,153,.85),0 0 0 18px rgba(50,160,153,0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.7)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes conf{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r))}}
+.anim #gracias .g-h{animation:pop .7s cubic-bezier(.2,.8,.2,1) .2s both}
+.anim #gracias .chk{animation:slideL .5s cubic-bezier(.2,.8,.2,1) both}
+.anim #gracias .chk:nth-of-type(1){animation-delay:.9s}.anim #gracias .chk:nth-of-type(2){animation-delay:1.05s}
+.okov{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(10,10,11,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.okov.on{opacity:1;visibility:visible}
+.okov .bx{position:relative;text-align:center}
+.okov svg{width:96px;height:96px;display:block;margin:0 auto 16px;overflow:visible}
+.okov circle{fill:rgba(50,160,153,.12);stroke:var(--brand);stroke-width:3;stroke-dasharray:283;stroke-dashoffset:283;transform:rotate(-90deg);transform-origin:center;transform-box:fill-box}
+.okov path{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+.okov.on circle{animation:draw .55s cubic-bezier(.6,0,.2,1) .05s forwards}
+.okov.on path{animation:draw .35s cubic-bezier(.6,0,.2,1) .5s forwards}
+.okov p{margin:0;font:400 clamp(26px,6vw,38px)/1.05 var(--d);opacity:0}
+.okov small{display:block;margin-top:8px;color:var(--mut);font-size:15px;opacity:0}
+.okov.on p{animation:up .5s .55s both}.okov.on small{animation:up .5s .7s both}
+.okov i{position:absolute;left:50%;top:48px;width:8px;height:14px;border-radius:2px;background:var(--c);opacity:0}
+.okov.on i{animation:conf 1.1s cubic-bezier(.2,.8,.2,1) .45s forwards}
+.devnav{position:fixed;top:12px;left:12px;z-index:90;display:inline-flex;align-items:center;gap:6px;border:1px dashed #e5a04d;background:rgba(10,10,11,.9);color:#e5a04d;border-radius:999px;padding:7px 14px;font:700 12px/1 var(--s);letter-spacing:.04em;cursor:pointer}
+#listo{min-height:100vh;padding:24px 16px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(60% 40% at 50% 0,rgba(50,160,153,.22),transparent 70%)}
+#listo .fill{background:linear-gradient(90deg,var(--brand-h),#5fd0c7)}
+#listo .pl{grid-template-columns:1fr 1fr}#listo .pl span{text-align:right}
+.ok-ic{display:grid;place-items:center;width:84px;height:84px;margin:26px auto 18px;border-radius:50%;background:rgba(50,160,153,.14);border:2px solid var(--brand);color:var(--brand);box-shadow:0 0 40px -6px rgba(50,160,153,.6)}
+.l-btns{display:flex;flex-direction:column;gap:10px;width:min(100%,360px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #3a393a}.btn.ghost:hover{background:#18181a}
+.l-cd{margin-top:24px;font-size:13px;color:var(--mut)}.l-cd b{font:400 20px/1 var(--d);color:var(--ink);font-variant-numeric:tabular-nums;display:block;margin-top:6px}
+.anim #listo>*{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+.anim #listo>:nth-child(3){animation-delay:.1s}.anim #listo>:nth-child(4){animation-delay:.25s}.anim #listo>:nth-child(5){animation-delay:.35s}.anim #listo>:nth-child(6){animation-delay:.5s}.anim #listo>:nth-child(7){animation-delay:.6s}
+.anim #listo .ok-ic{animation:pop .7s cubic-bezier(.2,.8,.2,1) .1s both}
+.kit{margin-top:26px;width:min(100%,420px);text-align:left;border:1px solid transparent;border-radius:18px;padding:20px;background:linear-gradient(180deg,#19191a,#111112) padding-box,linear-gradient(160deg,#e5a04d,rgba(50,160,153,.6) 45%,#2c2b2c) border-box;box-shadow:0 24px 60px -30px rgba(229,160,77,.5)}
+.kit-e{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e5a04d}
+.kit h2{font:400 22px/1.15 var(--d);margin:10px 0 6px}
+.kit p{margin:0;color:#b9b9ba;font-size:14.5px;line-height:1.5}.kit p b{color:var(--ink)}
+.lock{margin-top:14px;display:flex;gap:12px;align-items:flex-start;border:1px dashed #3a393a;border-radius:12px;padding:12px 14px;background:#0d0d0e}
+.lock>svg{flex:none;color:#e5a04d;margin-top:2px}
+.lock b{display:block;font-size:14px;color:var(--ink);margin-bottom:8px}
+.redact{display:flex;flex-wrap:wrap;gap:6px}
+.redact i{height:10px;border-radius:3px;background:linear-gradient(90deg,#2a292a,#4a4446,#2a292a);background-size:200% 100%;animation:shim 1.6s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.lock small{display:block;margin-top:8px;color:var(--mut);font-size:12.5px;line-height:1.45}
+.anim #listo .kit{animation-delay:.75s}.anim #listo .l-cd{animation-delay:.9s}
+.devnav:hover{background:#1a1408}.devnav[hidden]{display:none}
+.cfx i{position:fixed;z-index:120;width:8px;height:14px;border-radius:2px;background:var(--c);pointer-events:none;animation:conf 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+.fcta{position:fixed;left:50%;bottom:16px;z-index:40;display:flex;align-items:center;gap:14px;padding:7px 7px 7px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(14,14,15,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 50px -15px rgba(0,0,0,.9),0 0 0 4px rgba(50,160,153,.1);width:max-content;max-width:calc(100% - 24px);transform:translate(-50%,150%);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .5s}
+.fcta.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.fcta span{font-size:13px;color:var(--mut);white-space:nowrap}.fcta span b{color:var(--ink);font-variant-numeric:tabular-nums}
+.fcta .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media(max-width:520px){.fcta{left:12px;right:12px;width:auto;max-width:none;padding:6px;transform:translateY(150%)}.fcta.on{transform:none}.fcta span{display:none}.fcta .btn{width:100%}}
+</style>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')}catch(e){}</script>
+</head>
+<body>
+
+<!-- ============ VISTA 1 · LANDING ============ -->
+<main id="landing" class="view">
+<div class="sp" id="sp"></div>
+<style>
+.hero{position:relative;padding:28px 0 40px}
+.hero::before{content:"";position:absolute;inset:-40px 0 auto;height:620px;background:radial-gradient(60% 60% at 78% 35%,rgba(209,120,40,.16),transparent 70%),radial-gradient(40% 50% at 10% 0,rgba(50,160,153,.10),transparent 70%);pointer-events:none;z-index:-1}
+.hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.logo{display:block;height:34px;width:auto;margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(35,34,35,.6);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+.date{display:flex;align-items:center;gap:8px;margin:12px 0 18px;font-weight:700;font-size:15px}
+.date svg{color:var(--brand)}
+h1{font:400 clamp(32px,4.3vw,50px)/1.04 var(--d);letter-spacing:-.015em;margin:0 0 18px;text-wrap:balance}
+.hl{display:inline-block;white-space:nowrap;padding:.02em .2em .08em;margin:.04em 0;border-radius:10px;line-height:1.02}
+.hl.a{background:var(--brand);color:var(--on);box-shadow:0 10px 40px -10px rgba(50,160,153,.7)}
+.hl.b{background:var(--raised);color:var(--ink);border:1px solid #3a393a}
+.lead{font-size:18px;line-height:1.55;color:#bdbdbe;max-width:34em;margin:0 0 16px}
+.ok{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(50,160,153,.45);background:rgba(50,160,153,.08);border-radius:999px;padding:5px 12px 5px 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ok i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--brand);color:var(--on);font-style:normal}
+.stat{margin:18px 0 22px;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;flex-wrap:wrap;border:1px solid var(--line);background:linear-gradient(90deg,rgba(50,160,153,.18),rgba(50,160,153,.04));border-radius:10px;padding:10px 14px;font-size:13px;font-weight:500;color:var(--mut)}
+.stat b{font:400 18px/1 var(--d);color:var(--ink);letter-spacing:0}
+.photo{position:relative;justify-self:center;width:min(100%,440px);aspect-ratio:4/5}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:22px;display:block;-webkit-mask-image:radial-gradient(120% 95% at 50% 40%,#000 62%,transparent 100%);mask-image:radial-gradient(120% 95% at 50% 40%,#000 62%,transparent 100%)}
+.photo::after{content:"";position:absolute;left:12%;right:12%;bottom:-18px;height:34px;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);z-index:-1}
+.tag{position:absolute;left:-10px;bottom:46px;background:rgba(10,10,11,.86);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.35}
+.tag b{display:block;font:400 15px/1.2 var(--d)}
+.tag span{color:var(--mut)}
+.tag .ex{display:flex;gap:6px;margin-top:8px}
+.tag .ex i{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border:1px solid #3a393a;background:#141415;border-radius:999px;padding:4px 10px}
+.tag .ex img{height:14px;width:auto;display:block}
+@media(max-width:860px){.hg{grid-template-columns:1fr}.photo{width:min(78%,340px);margin-top:12px}.logo{margin-inline:auto}.hero .hd{text-align:center}.hero .hd .lead{margin-inline:auto}.date{justify-content:center}.tag{left:-6px;bottom:22px}}
+</style>
+<section class="hero">
+ <div class="wrap hg">
+  <div>
+   <div class="hd">
+    <img class="logo" src="img/logo.png" alt="ICON Music Business School" width="110" height="34">
+    <span class="chip"><span class="dot"></span>Webinar gratuito en directo</span>
+    <div class="date"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Lunes, 28 de diciembre a las 19:00h (hora de España)</div>
+    <h1>Aprende de dónde sale <span class="hl a">el dinero</span> en la música y cómo llevarte tu parte en <span class="hl b">2027</span></h1>
+    <p class="lead">Si eres artista, productor, manager o promotor, <b style="color:var(--ink)">esto te interesa</b>. La industria atraviesa un momento único: en el webinar te enseño de dónde sale el dinero, quién se queda cada parte y cómo llevarte la tuya.</p>
+    <span class="ok"><i>✓</i>Para todos los perfiles de la industria</span>
+   </div>
+   <div class="cap" id="cap" hidden role="group" aria-label="Aforo del directo">
+    <div class="cap-h"><span><span class="dot"></span>Aforo del directo</span><b><span id="cap-pct">0</span>%</b></div>
+    <div class="cap-track"><div class="cap-fill" id="cap-fill"></div></div>
+    <p class="cap-n" id="cap-n"></p>
+   </div>
+   <!-- FORMULARIO (insertado abajo) -->
+   <div id="formslot"></div>
+  </div>
+  <figure class="photo" style="margin:0">
+   <img src="img/hero.jpg" alt="Luis Fernández, cofundador de ICON, hablando en el escenario de Forbes 30 Under 30" width="820" height="1025">
+   <figcaption class="tag"><b>Luis Fernández</b><span>Cofundador de ICON Music Business School</span><span class="ex"><i><!-- logo TikTok aquí -->Ex TikTok</i><i><!-- logo Google aquí -->Ex Google</i></span></figcaption>
+  </figure>
+ </div>
+</section>
+
+<style>
+.reg h3{font:700 16px/1.2 var(--s);margin:0 0 10px;display:flex;align-items:center;gap:6px}
+.bar{display:flex;gap:6px;padding:6px;border-radius:999px;background:#141415;border:1px solid var(--line);box-shadow:0 0 0 4px rgba(50,160,153,.12)}
+.bar:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px rgba(50,160,153,.25)}
+.bar input{flex:1;border:0;background:transparent;padding:10px 14px;font-size:16px;outline:none}
+.bar input::placeholder,.fld input::placeholder{color:#7d7c7d}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;border-radius:999px;background:var(--brand);color:var(--on);font-weight:700;font-size:15px;letter-spacing:.02em;padding:0 20px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,transform .15s}
+.btn:hover{background:var(--brand-h)}.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.step{margin-top:10px;border:1px solid var(--line);background:#121213;border-radius:16px;padding:16px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.sh span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.sh p{margin:0;font:400 18px/1 var(--d)}
+.fld{display:flex;gap:8px;margin-bottom:8px}
+.fld select,.fld input{height:48px;border:1px solid var(--line);background:#0d0d0e;border-radius:8px;padding:0 12px;font-size:16px;outline:none;width:100%}
+.fld select{width:auto;flex:none;cursor:pointer}
+.fld select:focus,.fld input:focus{border-color:var(--brand)}
+.fld input[aria-invalid=true]{border-color:var(--err)}
+.err{color:var(--err);font-size:13px;margin:-2px 0 8px}
+.step .btn{width:100%;margin-top:4px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;margin-bottom:10px}
+.opt{display:flex;align-items:center;gap:10px;min-height:48px;border:1px solid var(--line);border-radius:8px;padding:0 14px;margin-bottom:8px;cursor:pointer;background:#0d0d0e;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#4a494a}
+.opt input{accent-color:var(--brand);width:18px;height:18px;margin:0}
+.opt:has(input:checked){border-color:var(--brand);background:rgba(50,160,153,.08)}
+.chkl{display:flex;align-items:flex-start;gap:10px;margin:4px 0 10px;font-size:12.5px;line-height:1.45;color:var(--mut);cursor:pointer;text-align:left}
+.chkl input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--brand);cursor:pointer}
+.chkl a{color:var(--ink)}
+.chkl:has(input[aria-invalid=true]){color:var(--err)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;border:1px solid var(--line);border-radius:14px;background:rgba(18,18,19,.8);padding:12px 6px}
+.cd div{text-align:center}
+.cd b{font:400 clamp(30px,4.4vw,42px)/1 var(--d);font-variant-numeric:tabular-nums}
+.cd small{font-size:12px;color:var(--mut);margin-left:2px}
+@media(max-width:480px){.bar{flex-direction:column;border-radius:18px}.bar .btn{width:100%}}
+.cap{margin:18px 0;border:1px solid var(--line);background:rgba(18,18,19,.8);border-radius:14px;padding:12px 14px}
+.cap-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cap-h>span{display:inline-flex;align-items:center;gap:8px}
+.cap-h b{font:400 18px/1 var(--d);letter-spacing:0;color:var(--ink);font-variant-numeric:tabular-nums}
+.cap-track{height:12px;border-radius:999px;background:#141415;border:1px solid var(--line);padding:2px;overflow:hidden}
+.cap-fill{position:relative;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand-h),var(--brand));box-shadow:0 0 14px rgba(50,160,153,.55);transition:width 1.6s cubic-bezier(.2,.8,.2,1),background .4s;overflow:hidden}
+.cap-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-100%);animation:shine 2.2s ease-in-out 1.8s infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.cap.hot .cap-fill{background:linear-gradient(90deg,#c9772e,#e5484d);box-shadow:0 0 14px rgba(229,72,77,.5)}
+.cap-n{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.cap-n b{color:var(--ink)}
+.cap.hot .cap-n b{color:#f08a8a}
+</style>
+<template id="tpl-form">
+ <form id="reg" class="reg" novalidate autocomplete="on" aria-label="Reserva tu plaza">
+  <h3>Hazte con tu plaza <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></h3>
+  <div class="bar" id="s1">
+   <input id="f-nombre" name="nombre" type="text" autocomplete="given-name" autocapitalize="words" placeholder="Tu nombre" aria-label="Tu nombre" maxlength="30" enterkeyhint="next">
+   <button type="button" class="btn" id="b1">Apuntarme gratis <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <p class="err" id="e1" role="alert" hidden></p>
+
+  <div class="step" id="s2" hidden>
+   <div class="sh"><p id="n2">¡Ya casi!</p><span>Paso 2 de 3</span></div>
+   <div class="fld">
+    <select id="f-pre" aria-label="Prefijo del país"></select>
+    <input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Tu WhatsApp" aria-label="Tu WhatsApp" enterkeyhint="next">
+   </div>
+   <p class="err" id="et" role="alert" hidden></p>
+   <div class="fld"><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Tu email" aria-label="Tu email" enterkeyhint="go"></div>
+   <p class="err" id="ee" role="alert" hidden></p>
+   <label class="chkl"><input type="checkbox" id="f-ok" name="consentimiento" required><span>Acepto la <a href="https://iconmbs.com/politica-de-privacidad" target="_blank" rel="noopener">política de privacidad</a> y que me escribáis por WhatsApp y por email sobre el webinar. Puedo darme de baja cuando quiera escribiendo BAJA.</span></label>
+   <p class="err" id="eo" role="alert" hidden></p>
+   <button type="submit" class="btn" id="b2">Reservar mi plaza</button>
+  </div>
+
+  <div class="step" id="s3" hidden>
+   <div class="sh"><p>¡Último paso!</p><span>Paso 3 de 3</span></div>
+   <fieldset id="q">
+    <legend>¿A qué te dedicas actualmente?</legend>
+   </fieldset>
+   <p class="err" id="e3" role="alert" hidden></p>
+  </div>
+
+  <div class="cd" aria-label="Cuenta atrás hasta el directo"><div><b id="cd-d">00</b><small>D</small></div><div><b id="cd-h">00</b><small>H</small></div><div><b id="cd-m">00</b><small>M</small></div><div><b id="cd-s">00</b><small>S</small></div></div>
+ </form>
+</template>
+
+<style>
+.sec{padding:clamp(48px,7vw,96px) 0 0}
+h2{font:400 clamp(28px,3.6vw,40px)/1.05 var(--d);margin:0 0 22px;letter-spacing:-.01em}
+.eye{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+.eye::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--brand)}
+.sh2{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:28px}
+.sh2 h2{margin:0}
+.sh2 p{margin:0;max-width:24em;color:var(--mut);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:c}
+.card{position:relative;display:flex;flex-direction:column;border:1px solid transparent;border-radius:18px;padding:26px 24px 22px;overflow:hidden;
+ background:linear-gradient(180deg,#19191a,#111112) padding-box,linear-gradient(160deg,rgba(50,160,153,.55),#2c2b2c 38%,#232223) border-box;
+ box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 48px -28px rgba(0,0,0,.9);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.card::before{content:"";position:absolute;inset:-40% -20% auto;height:70%;background:radial-gradient(50% 50% at 30% 50%,rgba(50,160,153,.16),transparent 70%);pointer-events:none;opacity:.7;transition:opacity .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 30px 60px -26px rgba(50,160,153,.45)}
+.card:hover::before{opacity:1}
+.ct{position:relative;display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+.ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(50,160,153,.12);border:1px solid rgba(50,160,153,.35);color:var(--brand)}
+.card .n{font:400 56px/.8 var(--d);color:transparent;-webkit-text-stroke:1px rgba(217,217,217,.22);letter-spacing:-.02em}
+.card h3{position:relative;font:400 21px/1.18 var(--d);margin:0 0 10px;text-wrap:balance}
+.card p{position:relative;margin:0;color:#b9b9ba;font-size:15px;line-height:1.6}
+.cf{position:relative;margin-top:auto;padding-top:18px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border:1px solid #3a393a;background:#0d0d0e;border-radius:999px;padding:5px 11px}
+.pill.hot{border-color:rgba(50,160,153,.6);background:rgba(50,160,153,.14);color:#7fd6cf}
+.card small{display:block;margin-top:12px;padding-top:12px;border-top:1px dashed #2e2d2e;color:var(--faint);font-size:11.5px;line-height:1.45}
+.ctaband{position:relative;margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;padding:20px 22px 20px 26px;overflow:hidden;
+ background:radial-gradient(60% 140% at 100% 50%,rgba(50,160,153,.2),transparent 70%),#121213}
+.ctaband .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;list-style:none;font:400 15px/1.2 var(--d)}
+.ctaband .facts li{display:inline-flex;align-items:center;gap:8px}
+.ctaband .facts li+li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brand);margin-right:10px}
+.ctaband p{margin:0;color:var(--mut);font-size:14px;max-width:36em}
+.ctaband .btn{min-height:54px;padding:0 26px;font-size:16px;box-shadow:0 14px 40px -12px rgba(50,160,153,.8)}
+@media(max-width:860px){.cards{grid-template-columns:1fr}.card .n{font-size:46px}.ctaband{padding:20px}.ctaband .btn{width:100%}}
+</style>
+<section class="sec"><div class="wrap">
+ <div class="sh2">
+  <div><span class="eye">El directo · 28 dic · 19:00h</span><h2>Lo que vas a ver</h2></div>
+ </div>
+ <div class="cards">
+  <article class="card"><div class="ct"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M16 8h4v4"/></svg></span><span class="n" aria-hidden="true">01</span></div><h3>El mapa del dinero</h3><p>Streaming, directo, derechos de autor y editorial, sincronización, marcas: todas las fuentes de ingresos de la música, una a una, y cuánto pesa cada una hoy.</p></article>
+  <article class="card"><div class="ct"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span class="n" aria-hidden="true">02</span></div><h3>Quién se queda cada parte</h3><p>Sello, editorial, promotor, manager, entidades de gestión, plataformas: cómo se reparte cada euro y qué papel juega cada uno en la cadena.</p></article>
+  <article class="card"><div class="ct"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5"/><path d="M9 5h10v10"/></svg></span><span class="n" aria-hidden="true">03</span></div><h3>Cómo llevarte tu parte en 2027</h3><p>Dónde está la oportunidad para cada perfil, qué dinero se queda sin cobrar y qué hacer para ponerte por delante. Y al final, algo exclusivo para quien esté en directo.</p></article>
+ </div>
+ <div class="ctaband">
+  <div><ul class="facts"><li>Gratis</li><li>Online</li><li>En directo</li></ul></div>
+  <a class="btn" href="#reg" id="b-up">Reservar mi plaza gratis <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+ </div>
+</div></section>
+
+<style>
+.pro h2{max-width:22em;text-wrap:balance;text-align:center;margin-inline:auto}
+.pro h2 em{font-style:normal;color:var(--brand)}
+.pro .sub{color:var(--mut);margin:-8px auto 22px;max-width:46em;text-align:center}
+.pgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.pgrid li{display:flex;flex-direction:column;gap:2px}
+.pgrid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin-bottom:8px;filter:saturate(.9)}
+.pgrid b{font:400 15px/1.2 var(--d)}
+.pgrid span{font-size:12.5px;line-height:1.35;color:var(--mut)}
+.pro .all{display:inline-block;margin-top:18px;color:var(--ink);font-weight:700;font-size:14px}
+@media(max-width:900px){.pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.pgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;margin-right:-16px;scrollbar-width:none}.pgrid li{flex:0 0 40%;scroll-snap-align:start}.pgrid b{font-size:13px}.pgrid span{font-size:11.5px}}
+</style>
+<section class="sec pro"><div class="wrap">
+ <h2>La única escuela donde te enseñan <em>presidentes de discográficas y artistas de primer nivel</em></h2>
+ <p class="sub">Aprendes de quienes van por delante en la industria.</p>
+ <ul class="pgrid"><li><img src="img/profes/bisbal.jpg" alt="David Bisbal" width="214" height="267" loading="lazy"><b>David Bisbal</b><span>Artista</span></li><li><img src="img/profes/narcis.jpg" alt="Narcís Rebollo" width="214" height="267" loading="lazy"><b>Narcís Rebollo</b><span>Former President de Universal Music Iberia</span></li><li><img src="img/profes/mariola.jpg" alt="Mariola Orellana" width="214" height="267" loading="lazy"><b>Mariola Orellana</b><span>Manager de Rosario Flores</span></li><li><img src="img/profes/pablo-lopez.jpg" alt="Pablo López" width="214" height="267" loading="lazy"><b>Pablo López</b><span>Cantante y compositor</span></li><li><img src="img/profes/barbat.jpg" alt="José María Barbat" width="214" height="267" loading="lazy"><b>José María Barbat</b><span>Presidente de Sony Music Spain</span></li><li><img src="img/profes/mari-cruz.jpg" alt="Mari Cruz Laguna" width="214" height="267" loading="lazy"><b>Mari Cruz Laguna</b><span>Directora de Live en GTS</span></li><li><img src="img/profes/orozco.jpg" alt="Antonio Orozco" width="214" height="267" loading="lazy"><b>Antonio Orozco</b><span>Artista</span></li><li><img src="img/profes/charlie.jpg" alt="Charlie Sánchez" width="214" height="267" loading="lazy"><b>Charlie Sánchez</b><span>Former President de Warner</span></li><li><img src="img/profes/sara.jpg" alt="Sara Gozalo" width="214" height="267" loading="lazy"><b>Sara Gozalo</b><span>Head of Label Partner en YouTube Music</span></li><li><img src="img/profes/juan-magan.jpg" alt="Juan Magán" width="214" height="267" loading="lazy"><b>Juan Magán</b><span>Artista</span></li><li><img src="img/profes/paula.jpg" alt="Paula Villalón" width="214" height="267" loading="lazy"><b>Paula Villalón</b><span>Project Manager en Iglesias Entertainment</span></li><li><img src="img/profes/alboran.jpg" alt="Pablo Alborán" width="214" height="267" loading="lazy"><b>Pablo Alborán</b><span>Cantautor</span></li></ul>
+ <a class="all" href="https://iconmbs.com/profesores/">Ver todos los profesores ›</a>
+</div></section>
+
+<style>
+.proof{margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line);padding-top:24px;text-align:center}
+.proof span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.proof ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 36px}
+.proof li{font:400 18px/1.2 var(--d);color:#cfcfd0}
+.press{margin-bottom:18px!important}.press{align-items:center}.press img{width:auto;display:block;opacity:.92}
+.press li{font:700 28px/1 Georgia,"Times New Roman",serif;color:#e6e6e6;letter-spacing:-.01em}.press .pe{font-size:24px;letter-spacing:.02em}.press .pv{font-style:italic}.press .ps{font:700 22px/1 var(--s);letter-spacing:-.01em}
+.proof .neb{display:flex;flex-direction:column;align-items:center;gap:6px}.proof .neb em{margin:0}.proof .neb img{height:clamp(52px,6vw,64px);width:auto;opacity:.95}
+.proof .nums{align-items:center}.proof .nums li{display:flex;align-items:baseline}.proof .nums li.neb{align-items:center}
+.proof li em{font:500 13px/1 var(--s);font-style:normal;color:var(--mut);margin-left:6px}
+.bio{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center;margin:clamp(40px,6vw,72px) 0 0}
+.fz{margin:0;width:100%;max-width:460px}
+.fz img{width:100%;height:auto;display:block;border-radius:14px}
+.bio h2{margin-bottom:6px}
+.bio .role{color:var(--mut);margin:0 0 18px}
+.bio ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.bio li{display:flex;gap:12px;color:#c9c9ca}
+.bio li svg{flex:none;margin-top:3px;color:var(--brand)}
+.qt{margin:22px 0 0;border-left:3px solid var(--brand);padding:4px 0 4px 18px}
+.qt p{margin:0;font:400 20px/1.3 var(--d);color:var(--ink)}
+.qt cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--mut)}
+.gal{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,1fr);gap:12px;margin-top:clamp(32px,5vw,56px)}
+.gal figure{margin:0;position:relative;height:clamp(220px,26vw,340px);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .ph{display:grid;place-items:center;border:2px dashed #4a494a;background:repeating-linear-gradient(45deg,#141415 0 12px,#171718 12px 24px)}.gal .ph span{border:1px solid var(--brand);color:var(--brand);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700}
+.gal .es{background:#e4e6ea}.gal .es img{object-fit:contain}.gal .es figcaption{display:none}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(10,10,11,.85));font-size:13px;font-weight:500}
+@media(max-width:760px){.bio{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.gal .w{grid-column:1/-1;order:-1}}
+</style>
+<section class="wrap">
+ <div class="proof"><span>Hablan de nosotros en</span>
+  <ul class="press"><li><img src="img/forbes-logo.png" alt="Forbes" width="360" height="91" style="height:30px"></li><li class="pe">EL ESPAÑOL</li><li class="pv">Vanitatis</li><li><img src="img/smusic.png" alt="Santander SMusic" width="360" height="101" style="height:36px"></li></ul>
+  <ul class="nums"><li>+300<em>alumnos</em></li><li class="neb"><em>En colaboración con</em><img src="img/nebrija.png" alt="Universidad Nebrija" width="420" height="143"></li><li>+100<em>profesionales en activo</em></li></ul>
+ </div>
+ <div class="bio">
+  <figure class="fz"><img src="img/forbes.jpg" alt="Forbes 30 Under 30 2026: Pau Rebollo Turón y Luis Fernández Chacón, cofundadores de ICON Music Business School" width="900" height="888" loading="lazy"></figure>
+  <div>
+   <h2>Luis Fernández</h2>
+   <p class="role">Cofundador y CEO de ICON Music Business School.</p>
+   <ul>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Forbes 30 Under 30 2026, junto a Pau Rebollo, cofundador de ICON.</li>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cofundó ICON porque en música la ventaja la tiene quien aprende de los que van por delante.</li>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pasó por Google en Dublín antes de volcarse al 100 % en ICON.</li>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Más de 300 alumnos formados con más de 100 profesionales de la industria en activo.</li>
+   </ul>
+   <blockquote class="qt"><p>«Necesitamos formar a los profesionales del sector del entretenimiento con el mismo rigor que a cualquier otro profesional.»</p><cite>Luis Fernández en El Español</cite></blockquote>
+  </div>
+ </div>
+ <div class="gal">
+  <figure class="w ph"><span>Poner foto mía en evento ICON</span></figure>
+  <figure><img src="img/google.jpg" alt="Luis Fernández en las oficinas de Google en Dublín" width="600" height="750" loading="lazy"><figcaption>Google · Dublín</figcaption></figure>
+  <figure class="es"><img src="img/elespanol.jpg" alt="Entrevista a Luis Fernández en El Español" width="640" height="640" loading="lazy"><figcaption>Entrevista en El Español</figcaption></figure>
+ </div>
+</section>
+
+<style>
+footer{margin-top:clamp(56px,8vw,104px);background:var(--sunk);border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+footer nav{display:flex;gap:18px}
+footer a{color:var(--ink);text-decoration:none}footer a:hover{text-decoration:underline}
+</style>
+<footer><div class="wrap">
+ <nav><a href="https://iconmbs.com/aviso-legal">Aviso legal</a><a href="https://iconmbs.com/politica-de-privacidad">Privacidad</a><a href="https://iconmbs.com/cookies">Cookies</a></nav>
+ <span>ICON Entertainment Education, S.L. · NIF B88780994 · C/ Princesa 20, 28008 Madrid. ICON © 2026.</span>
+</div></footer>
+<div class="fcta" id="fcta"><span>Directo en <b id="fc-t">—</b></span><a class="btn" href="#reg" id="fc-b">Reservar plaza gratis <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</main>
+
+<button type="button" class="devnav" id="devnav" hidden></button>
+<div class="okov" id="okov" aria-live="polite"><div class="bx"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><path d="M31 51l13 13 26-28"/></svg><p>¡Datos recibidos!</p><small>Ahora asegura tu plaza en el grupo de WhatsApp</small><span id="conf"></span></div></div>
+
+<!-- ============ VISTA 2 · GRACIAS (paso de WhatsApp) ============ -->
+<section id="gracias" class="view" hidden>
+<style>
+#gracias{min-height:100vh;padding:24px 16px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(60% 40% at 50% 0,rgba(50,160,153,.14),transparent 70%)}
+.prog{width:min(100%,420px)}
+.track{height:14px;border-radius:999px;border:1px solid var(--line);background:#141415;padding:3px}
+.fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand-h),var(--brand));box-shadow:0 0 18px rgba(50,160,153,.6);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.pl{display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:center;margin-top:8px;font-size:11px;color:var(--mut);line-height:1.25}
+.pl b{font-size:16px;color:var(--ink);text-align:left}
+.g-logo{height:30px;width:auto;margin:26px 0 18px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;box-sizing:content-box}
+.g-h{font:400 clamp(44px,11vw,76px)/.92 var(--d);text-transform:uppercase;margin:0 0 18px;letter-spacing:-.02em}
+.g-p{font-size:18px;max-width:22em;margin:0 0 22px;line-height:1.45}
+.g-p b{color:var(--brand)}
+.wa{min-height:56px;padding:0 28px;font-size:17px;text-transform:uppercase;letter-spacing:.03em;box-shadow:0 14px 44px -12px rgba(50,160,153,.85);animation:nudge 2.4s ease-in-out 1.4s infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:scale(1.035)}}
+.g-card{margin-top:28px;width:min(100%,420px);background:#141415;border:1px solid var(--line);border-radius:16px;padding:22px}
+.g-card p{margin:0 0 16px;font-size:17px;line-height:1.45}
+.g-card p b{color:var(--brand)}
+.chk{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:14px}
+.chk i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--brand);color:var(--on);font-style:normal;font-weight:700}
+.g-f{margin-top:auto;padding-top:36px;font-size:12px;color:var(--faint)}
+</style>
+<div class="prog" aria-label="Progreso de tu registro: 78%">
+ <div class="track"><div class="fill" id="fill"></div></div>
+ <div class="pl"><b>PROGRESO 78%</b><span>Aún no está<br>completo</span><span>Hay un<br>paso más</span></div>
+</div>
+<img class="g-logo" src="img/logo.png" alt="ICON Music Business School" width="98" height="30">
+<h1 class="g-h">¡Te falta<br>un paso!</h1>
+<p class="g-p">Para asegurar tu plaza en el webinar tienes que estar dentro del <b>grupo de WhatsApp</b></p>
+<a class="btn wa" id="wa" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.07.9.92-2.98-.2-.31a8.2 8.2 0 1 1 6.84 3.72Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.43l-.75-1.8c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.69c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.17-.47-.29Z"/></svg>Entrar al grupo</a>
+<div class="g-card">
+ <p>Dentro del grupo recibirás el enlace del directo, los recordatorios y <b>contenido exclusivo antes del webinar</b>.</p>
+ <div class="chk">No recibirás mensajes de spam<i>✓</i></div>
+ <div class="chk">No compartiremos tus datos con nadie<i>✓</i></div>
+</div>
+<p class="g-f">ICON © 2026 · Todos los derechos reservados</p>
+</section>
+
+<!-- ============ VISTA 3 · LISTO (ya en el grupo) ============ -->
+<section id="listo" class="view" hidden>
+<div class="prog" aria-label="Progreso de tu registro: 100%">
+ <div class="track"><div class="fill" id="fill2"></div></div>
+ <div class="pl"><b id="pl2">PROGRESO 100%</b><span>¡Registro<br>completado!</span></div>
+</div>
+<div class="ok-ic" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+<h1 class="g-h">¡Ya estás<br>dentro!</h1>
+<p class="g-p">Nos vemos el <b>lunes 28 de diciembre a las 19:00h</b> (hora de España). El enlace al directo te llega por el grupo.</p>
+<div class="l-btns">
+ <a class="btn" id="cal" target="_blank" rel="noopener" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>Añadir a mi calendario</a>
+ <a class="btn ghost" id="wa2" target="_blank" rel="noopener" href="#">¿No se abrió WhatsApp? Entrar al grupo</a>
+</div>
+<div class="kit">
+ <span class="kit-e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Solo para asistentes en directo</span>
+ <h2>Si asistes, te regalamos el Kit ICON 2027</h2>
+ <p>Si estás conectado el lunes 28, te llevas el kit para sacarle todo el partido a 2027: el <b>Mapa del dinero de la música</b> y el checklist <b>«¿Estás cobrando todo lo que generas?»</b>.</p>
+ <div class="lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Y un anuncio que solo podrán aprovechar los asistentes</b><span class="redact" aria-hidden="true"><i style="width:70px"></i><i style="width:46px"></i><i style="width:92px"></i><i style="width:58px"></i><i style="width:80px"></i></span><small>No te lo vamos a contar aquí. Solo una pista: si no estás en directo, te lo pierdes.</small></div></div>
+ <p style="margin-top:14px;font-size:12.5px;color:var(--mut)">Al final del webinar te cuento cómo formarte con ICON, para quien quiera. El webinar es gratuito igualmente.</p>
+</div>
+<p class="l-cd">Empezamos en<b id="l-cd">—</b></p>
+<p class="g-f">ICON © 2026 · Todos los derechos reservados</p>
+</section>
+
+<script>
+{
+/* ===== CONFIGURACIÓN (rellenar antes de publicar en la web) ===== */
+const CONFIG={
+  eventISO:'2026-12-28T19:00:00+01:00',          // lunes 28 dic, 19:00 Madrid
+  whatsappGroup:'https://chat.whatsapp.com/',     // PROVISIONAL: Loick pone aquí el enlace real del grupo (https://chat.whatsapp.com/XXXX)
+  hubspotPortalId:'',                             // ID de la cuenta de HubSpot
+  hubspotFormId:'',                               // GUID del formulario de HubSpot
+  dev:true,                                       // botón naranja para moverte entre vistas mientras se construye. Poner false antes de publicar
+  audioEspera:'',                                 // voz al llegar a "¡Te falta un paso!" (p. ej. 'audio/espera.mp3'). Vacío: voz del navegador
+  audioFiesta:'',                                 // sonido de fiesta al pulsar "Entrar al grupo". Vacío: sonido generado
+  aforo:500,                                      // plazas totales del directo
+  inscritos:347,                                  // EJEMPLO: pon aquí los inscritos reales (HubSpot) y actualízalo
+};
+const $=id=>document.getElementById(id);
+const ANIM=document.documentElement.classList.contains('anim');
+
+/* --- monta el formulario en su hueco --- */
+$('formslot').appendChild($('tpl-form').content.cloneNode(true));
+
+const PRE=[['34','ES'],['52','MX'],['54','AR'],['57','CO'],['56','CL'],['51','PE'],['593','EC'],['58','VE'],['598','UY'],['595','PY'],['591','BO'],['506','CR'],['507','PA'],['502','GT'],['1','US'],['351','PT'],['39','IT'],['33','FR'],['49','DE'],['44','GB']];
+$('f-pre').innerHTML=PRE.map(([c,p])=>`<option value="${c}">+${c} ${p}</option>`).join('');
+const OPTS=['Soy artista o músico','Soy productor/a','Trabajo en la industria (management, booking, promoción, sello…)','Quiero empezar en la industria'];
+$('q').insertAdjacentHTML('beforeend',OPTS.map(o=>`<label class="opt"><input type="radio" name="dedica" value="${o}"><span>${o}</span></label>`).join(''));
+
+/* --- UTMs y ids de anuncio de la URL --- */
+const qs=new URLSearchParams(location.search),track={};
+['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(k=>{if(qs.get(k))track[k]=qs.get(k)});
+
+const lead={};
+const show=(el,msg)=>{el.textContent=msg;el.hidden=!msg;
+  if(msg&&ANIM){const t=el.previousElementSibling;t&&t.animate([{transform:'none'},{transform:'translateX(-7px)'},{transform:'translateX(6px)'},{transform:'translateX(-3px)'},{transform:'none'}],{duration:380,easing:'ease-out'})}};
+
+/* ===== Sonidos ===== */
+let AC=null,vEsp=null;
+function acx(){try{if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A()}if(AC&&AC.state==='suspended')AC.resume()}catch(_){}return AC}
+function tone(f,t,d,type='triangle',v=.16){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05)}
+function primeEspera(){acx();if(CONFIG.audioEspera&&!vEsp){vEsp=new Audio(CONFIG.audioEspera);vEsp.muted=true;vEsp.play().then(()=>{vEsp.pause();vEsp.currentTime=0;vEsp.muted=false}).catch(()=>{})}}
+function playEspera(){
+  if(vEsp){vEsp.muted=false;vEsp.currentTime=0;vEsp.play().catch(()=>{});return}
+  const ac=acx();if(ac){const t=ac.currentTime;tone(988,t,.35,'sine',.14);tone(1319,t+.13,.5,'sine',.14)}
+  try{if('speechSynthesis' in window){speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance('Espera un momento… ¡ya casi estás!');const v=bestVoice();
+    if(v)u.voice=v;u.lang=v?v.lang:'es-ES';u.rate=.96;u.pitch=1.05;u.volume=1;setTimeout(()=>speechSynthesis.speak(u),350)}}catch(_){}
+}
+/* Elige la voz en español más natural que tenga el dispositivo (las "Natural"/"Online"/Google suenan mucho mejor) */
+function bestVoice(){
+  const vs=(speechSynthesis.getVoices()||[]).filter(v=>/^es/i.test(v.lang));if(!vs.length)return null;
+  const sc=v=>(/natural|neural/i.test(v.name)?8:0)+(/online/i.test(v.name)?4:0)+(/google/i.test(v.name)?5:0)+(/m[oó]nica|paulina|elvira|ximena|dalia|helena|laura|luc[ií]a|sabina|marisol|esperanza|elena/i.test(v.name)?3:0)+(/es-ES/i.test(v.lang)?1:0)-(/compact|espeak/i.test(v.name)?6:0);
+  return vs.sort((a,b)=>sc(b)-sc(a))[0];
+}
+try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>speechSynthesis.getVoices())}catch(_){}
+function playFiesta(){
+  if(CONFIG.audioFiesta){new Audio(CONFIG.audioFiesta).play().catch(()=>{});return}
+  const ac=acx();if(!ac)return;const t=ac.currentTime;
+  const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(320,t);o.frequency.exponentialRampToValueAtTime(760,t+.35);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.03);g.gain.setValueAtTime(.07,t+.3);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.55);
+  [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,t+.38+i*.08,.45));
+  tone(1046.5,t+.85,.9,'sine',.12);tone(1567.98,t+.85,.9,'sine',.08);
+}
+function burst(x,y,n=44){const C=['#32a099','#d9d9d9','#7fd6cf','#e5a04d','#e5484d'],w=document.createElement('div');w.className='cfx';
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,r=80+Math.random()*180,el=document.createElement('i');
+    el.style.cssText=`left:${x}px;top:${y}px;--x:${(Math.cos(a)*r)|0}px;--y:${(Math.sin(a)*r-60)|0}px;--r:${(Math.random()*720-360)|0}deg;--c:${C[i%5]}`;w.appendChild(el)}
+  document.body.appendChild(w);setTimeout(()=>w.remove(),1400)}
+
+/* Paso 1 → 2 */
+function step1(){
+  const v=$('f-nombre').value.trim();
+  if(v.length<2){show($('e1'),'Escribe tu nombre para continuar.');$('f-nombre').focus();return}
+  show($('e1'),'');lead.nombre=v;
+  $('n2').textContent=`¡Ya casi, ${v.split(' ')[0]}!`;
+  $('s2').hidden=false;$('f-tel').focus({preventScroll:true});
+  $('s2').scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('b1').addEventListener('click',step1);
+$('f-nombre').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();step1()}});
+$('f-ok').addEventListener('change',e=>{if(e.target.checked){e.target.setAttribute('aria-invalid',false);show($('eo'),'')}});
+
+/* Paso 2 → 3 */
+$('reg').addEventListener('submit',e=>{
+  e.preventDefault();
+  if($('s2').hidden){step1();return}
+  const tel=$('f-tel').value.replace(/[^\d]/g,''),em=$('f-email').value.trim();
+  const okT=tel.length>=6&&tel.length<=15,okE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em);
+  $('f-tel').setAttribute('aria-invalid',!okT);$('f-email').setAttribute('aria-invalid',!okE);
+  show($('et'),okT?'':'Revisa tu número de WhatsApp.');show($('ee'),okE?'':'Revisa tu email.');
+  const okO=$('f-ok').checked;$('f-ok').setAttribute('aria-invalid',!okO);
+  show($('eo'),okO?'':'Marca la casilla para reservar tu plaza.');
+  if(!okT){$('f-tel').focus();return} if(!okE){$('f-email').focus();return} if(!okO){$('f-ok').focus();return}
+  lead.telefono='+'+$('f-pre').value+tel;lead.email=em;
+  send('registro');
+  $('s2').hidden=true;$('s3').hidden=false;
+  $('s3').scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+/* Paso 3 → página de gracias */
+$('q').addEventListener('change',e=>{
+  if(e.target.name!=='dedica')return;
+  lead.dedicacion=e.target.value;send('cualificacion');
+  primeEspera();
+  if(!ANIM){setTimeout(()=>{location.hash='gracias';playEspera()},250);return}
+  const ov=$('okov'),cf=$('conf'),C=['#32a099','#d9d9d9','#7fd6cf','#e5a04d'];cf.innerHTML='';
+  for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,r=90+Math.random()*120,el=document.createElement('i');
+    el.style.cssText=`--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px;--r:${(Math.random()*540-270).toFixed(0)}deg;--c:${C[i%4]}`;cf.appendChild(el)}
+  setTimeout(()=>ov.classList.add('on'),200);
+  setTimeout(()=>{location.hash='gracias';playEspera()},1750);
+  setTimeout(()=>ov.classList.remove('on'),1900);
+});
+
+/* Envío a HubSpot (Forms API) + píxeles. En la vista previa de Claude no sale nada. */
+function send(stage){
+  try{window.fbq&&fbq('track',stage==='registro'?'Lead':'CompleteRegistration')}catch(_){}
+  try{window.ttq&&ttq.track(stage==='registro'?'SubmitForm':'CompleteRegistration')}catch(_){}
+  if(!CONFIG.hubspotPortalId||!CONFIG.hubspotFormId)return;
+  const f=[['firstname',lead.nombre],['phone',lead.telefono],['email',lead.email]];
+  if(lead.dedicacion)f.push(['dedicacion_actual',lead.dedicacion]);
+  Object.entries(track).forEach(kv=>f.push(kv));
+  const hutk=(document.cookie.match(/hubspotutk=([^;]+)/)||[])[1];
+  fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${CONFIG.hubspotPortalId}/${CONFIG.hubspotFormId}`,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({fields:f.map(([name,value])=>({name,value})),context:{pageUri:location.href,pageName:document.title,...(hutk?{hutk}:{})},
+      legalConsentOptions:{consent:{consentToProcess:true,text:'Acepto la política de privacidad y que me escribáis por WhatsApp y por email sobre el webinar.'}}})
+  }).catch(()=>{});
+}
+
+/* Botón inferior → sube al formulario */
+$('b-up').addEventListener('click',e=>{e.preventDefault();$('reg').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('f-nombre').focus({preventScroll:true}),450)});
+
+/* Barra de aforo: se llena al verla y suma la plaza de quien se registra */
+let capN=Math.min(CONFIG.inscritos||0,CONFIG.aforo||0),capSeen=false;
+function capDraw(){
+  if(!CONFIG.aforo||!capSeen)return;
+  const pct=Math.min(100,Math.round(capN/CONFIG.aforo*100)),left=Math.max(0,CONFIG.aforo-capN);
+  $('cap-fill').style.width=pct+'%';$('cap').classList.toggle('hot',pct>=85);
+  $('cap-n').innerHTML=left?`<b>${capN}</b> de ${CONFIG.aforo} plazas reservadas · quedan <b>${left}</b>`:'<b>Aforo completo</b> · apúntate a la lista de espera';
+  const el=$('cap-pct'),from=+el.textContent||0,t0=performance.now();
+  (function run(t){const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(from+(pct-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(run)})(t0);
+}
+if(CONFIG.aforo&&CONFIG.inscritos!=null){
+  $('cap').hidden=false;
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){capSeen=true;capDraw();io.disconnect()}},{threshold:.4}):null;
+  io?io.observe($('cap')):(capSeen=true,capDraw());
+  $('reg').addEventListener('submit',()=>{if(!$('s3').hidden&&!lead._cap){lead._cap=1;capN=Math.min(CONFIG.aforo,capN+1);capDraw()}});
+}
+
+/* Cuenta atrás */
+const end=new Date(CONFIG.eventISO).getTime(),pad=n=>String(n).padStart(2,'0');
+function tick(){
+  let s=Math.max(0,Math.floor((end-Date.now())/1000));
+  const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;
+  const m=Math.floor(s/60);s%=60;
+  [['cd-d',pad(d)],['cd-h',pad(h)],['cd-m',pad(m)],['cd-s',pad(s)]].forEach(([id,v])=>{const el=$(id);if(el.textContent===v)return;el.textContent=v;
+    if(ANIM)el.animate([{transform:'translateY(-35%)',opacity:.15},{transform:'none',opacity:1}],{duration:350,easing:'cubic-bezier(.2,.8,.2,1)'})});
+  $('fc-t').textContent=`${d}d ${pad(h)}:${pad(m)}:${pad(s)}`;
+  $('l-cd').textContent=`${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+}
+tick();const timer=setInterval(tick,1000);
+
+/* Vistas: landing / #gracias */
+$('wa').href=CONFIG.whatsappGroup||'#';
+$('wa').addEventListener('click',e=>{e.preventDefault();acx();playFiesta();
+  const r=e.currentTarget.getBoundingClientRect();if(ANIM)burst(r.left+r.width/2,r.top+r.height/2);
+  if(CONFIG.whatsappGroup)window.open(CONFIG.whatsappGroup,'_blank','noopener');   // abre el grupo en otra pestaña/app
+  setTimeout(()=>{location.hash='listo'},ANIM?900:0);                               // y la landing avanza a "¡Ya estás dentro!"
+});
+$('wa2').href=CONFIG.whatsappGroup||'#';
+$('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Webinar ICON · De dónde sale el dinero en la música')
+  +'&dates=20261228T180000Z/20261228T190000Z&ctz=Europe/Madrid&details='+encodeURIComponent('Webinar gratuito en directo con Luis Fernández (ICON Music Business School). El enlace al directo llega por el grupo de WhatsApp.');
+function route(){
+  const g=location.hash==='#gracias',l=location.hash==='#listo';
+  $('landing').hidden=g||l;$('gracias').hidden=!g;$('listo').hidden=!l;
+  if(l){window.scrollTo(0,0);$('fill2').style.width='0';requestAnimationFrame(()=>setTimeout(()=>{$('fill2').style.width='100%'},60));
+    if(ANIM){const pb=$('pl2');pb.textContent='PROGRESO 78%';setTimeout(()=>countUp(pb,100,v=>'PROGRESO '+Math.max(78,v)+'%',1000),60)}}
+  if(g){window.scrollTo(0,0);$('fill').style.width='0';requestAnimationFrame(()=>setTimeout(()=>{$('fill').style.width='78%'},60));
+    const pb=document.querySelector('.pl b');if(ANIM){pb.textContent='PROGRESO 0%';setTimeout(()=>countUp(pb,78,v=>'PROGRESO '+v+'%',1200),60)}}
+}
+/* Botón de desarrollo: volver a la landing (y reiniciar el formulario) / saltar a gracias */
+function devSync(){const d=$('devnav');if(!CONFIG.dev){d.hidden=true;return}d.hidden=false;d.textContent=/^#(gracias|listo)$/.test(location.hash)?'← Volver a la landing':'Ver página de gracias →'}
+$('devnav').addEventListener('click',()=>{
+  if(/^#(gracias|listo)$/.test(location.hash)){
+    $('reg').reset();Object.keys(lead).forEach(k=>delete lead[k]);
+    $('s2').hidden=true;$('s3').hidden=true;['e1','et','ee','eo','e3'].forEach(id=>show($(id),''));
+    history.pushState(null,'',location.pathname+location.search);route();devSync();window.scrollTo(0,0);
+  }else location.hash='gracias';
+});
+addEventListener('hashchange',devSync);
+addEventListener('hashchange',route);route();devSync();
+
+/* ===== Animaciones: cifras, apariciones al hacer scroll, barra de progreso y CTA flotante ===== */
+function countUp(node,to,fmt,dur=1400){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/dur);node.textContent=fmt(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)})(t0)}
+if(ANIM){
+  const sb=document.querySelector('.stat b');if(sb){sb.textContent='0 M€';setTimeout(()=>countUp(sb,807,v=>v+' M€'),900)}
+  document.querySelectorAll('.proof .nums li:not(.neb)').forEach(li=>{const tn=li.firstChild,n=parseInt(tn.textContent.replace(/\D/g,''),10);if(n)li.dataset.count=n});
+}
+if(ANIM&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);el.classList.add('in');
+    if(el.dataset.count)countUp(el.firstChild,+el.dataset.count,v=>'+'+v);
+    const dl=parseFloat(el.style.getPropertyValue('--dl'))||0;
+    setTimeout(()=>{el.classList.remove('rv','in');el.style.removeProperty('--dl')},900+dl*1000);
+  }),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+  [['.sh2,.ctaband,.pro h2,.pro .sub,.pro .all,.fz,.bio>div>h2,.bio .role,.qt',0],['.card',120],['.pgrid li',60],['.proof .press li',90],['.proof .nums li',120],['.bio li',90],['.gal figure',120]]
+    .forEach(([sel,step])=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');if(step)el.style.setProperty('--dl',((i%6)*step/1000)+'s');io.observe(el)}));
+}
+const sp=$('sp'),fc=$('fcta'),cta=document.querySelector('.ctaband');let regIn=true,ctaIn=false;
+function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;sp.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`;fc.classList.toggle('on',!regIn&&!ctaIn&&scrollY>500)}
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===cta)ctaIn=e.isIntersecting;else regIn=e.isIntersecting});onScroll()});o.observe($('reg'));cta&&o.observe(cta)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('fc-b').addEventListener('click',e=>{e.preventDefault();$('reg').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('f-nombre').focus({preventScroll:true}),450)});
+}
+</script>
+</body>
+</html>
