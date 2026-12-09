@@ -12,6 +12,10 @@ window.ICON = (function(){
     asistenteUrl: '',               // dónde se entrega el asistente
     password:     'ICON2027',       // OJO: en producción, validar en servidor
     videoPortal:'', videoCapsula1:'', videoCapsula2:'',   // URLs de embed
+    replayISO:    '2026-12-29T12:00:00+01:00',  // se publica la retransmisión (la hora la confirma Luis)
+    replayFinISO: '2026-12-30T23:59:00+01:00',  // se retira: está disponible dos días
+    videoReplay:  '',               // URL de embed de la retransmisión
+    agendaUrl:    '',               // calendario para agendar la llamada de la oferta
   };
   const qs=new URLSearchParams(location.search), preview=qs.has('preview');
   let nombre=(qs.get('nombre')||'').trim().slice(0,30);

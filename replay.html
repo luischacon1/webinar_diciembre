@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Retransmisión · ICON</title>
+<meta name="claude:search" content="Página de retransmisión de un evento online de una escuela de negocio musical. Se publica al día siguiente del directo y está disponible dos días. Dentro del vídeo se dice la clave con la que quien no asistió canjea su asistente de IA en el portal. Incluye cuenta atrás hasta que se retira, pasos para canjear y botón para agendar una llamada.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flujo.css"><link rel="stylesheet" href="capsula.css">
+<style>
+.chead .n{font-size:clamp(70px,13vw,150px)}
+.left{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;padding:10px 16px;border-radius:99px;background:var(--panel2);box-shadow:0 0 0 1px var(--line2);font:700 13.5px/1 var(--s);letter-spacing:.04em}
+.left b{font:400 17px/1 var(--d);color:var(--amber);font-variant-numeric:tabular-nums}
+.left .dot{width:9px;height:9px;border-radius:50%;background:#e5383b;flex:none}
+.nextc+.nextc{background:var(--panel2);color:var(--ink);box-shadow:0 0 0 1px var(--line2)}
+.nextc+.nextc small{color:var(--amber)}.nextc+.nextc p{color:var(--mut)}
+.nextc+.nextc .btn{background:var(--paper);color:#0c1211}
+.blk{margin-top:clamp(40px,6vw,64px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.three div{border-radius:18px;padding:20px;background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+.three i{display:block;font:400 34px/1 var(--d);font-style:normal;color:transparent;-webkit-text-stroke:1.2px var(--amber);margin-bottom:12px}
+.three b{display:block;font:400 18px/1.15 var(--d);margin-bottom:8px}
+.three p{margin:0;color:var(--mut);font-size:15px}
+.cta{margin-top:clamp(40px,6vw,64px);border-radius:22px;padding:clamp(24px,4vw,44px);background:var(--paper);color:#0c1211;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+.cta h2{font:400 clamp(24px,3.6vw,38px)/1.04 var(--d);margin:0 0 8px;letter-spacing:-.02em}
+.cta p{margin:0;color:#40504e;max-width:34em}
+.cta .btn{background:#0c1211;color:var(--paper);box-shadow:none;white-space:nowrap}
+@media(max-width:820px){.three{grid-template-columns:1fr}.cta{grid-template-columns:1fr}.cta .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top" id="top"></header>
+ <section class="chead"><span class="n" aria-hidden="true">RE</span><div><span class="eyebrow">Retransmisión · solo dos días</span><h1 id="h">¿No pudiste venir? Aquí tienes el directo completo</h1><p id="hp">Solo se ve en esta página y se retira el miércoles 30 por la noche. Dentro del vídeo está la clave para canjear tu asistente de IA.</p></div></section>
+ <div id="body"></div>
+
+ <section class="blk" id="que">
+  <span class="eyebrow">Qué vas a ver</span>
+  <h2 class="h2">De dónde sale el dinero en la música, de principio a fin</h2>
+  <div class="three">
+   <div><i>01</i><b>El mapa y el flujo del dinero</b><p>Quién interviene desde que una canción se graba hasta que suena, y quién cobra en cada paso.</p></div>
+   <div><i>02</i><b>Por qué 2027 es el momento</b><p>Lo que está cambiando en la industria y qué significa si quieres dedicarte a esto.</p></div>
+   <div><i>03</i><b>La clave de tu asistente</b><p>Se dice durante el vídeo. Apúntala: la vas a necesitar en tu portal.</p></div>
+  </div>
+ </section>
+
+ <section class="blk" id="canjear">
+  <span class="eyebrow">Cómo canjear tu asistente</span>
+  <h2 class="h2">Tres pasos y es tuyo</h2>
+  <div class="three">
+   <div><i>1</i><b>Mira la retransmisión</b><p>La clave aparece dentro del vídeo, no al principio.</p></div>
+   <div><i>2</i><b>Entra en tu portal</b><p>Ve a «Elige a tu asistente» y escribe la clave.</p></div>
+   <div><i>3</i><b>Empieza a usarlo</b><p>Se abre al momento el asistente del perfil que elegiste.</p></div>
+  </div>
+ </section>
+
+ <!-- TESTIMONIOS: hueco para 3-4 capturas reales de alumnos (las pide Loick). No publicar esta sección con texto inventado. -->
+
+ <section class="cta" id="oferta">
+  <div><h2>¿Quieres dar el paso con ICON?</h2><p>En el directo presentamos una oferta para formarte con nosotros. Se aplica en una llamada con el equipo de admisiones y tiene fecha de cierre.</p></div>
+  <a class="btn" id="agenda" href="#">Agendar mi llamada</a>
+ </section>
+
+ <footer class="foot">Retransmisión del directo del lunes 28 de diciembre · ICON © 2026</footer>
+</div>
+<script src="flujo.js"></script>
+<script>
+{
+const I=window.ICON,C=I.CONFIG,$=id=>document.getElementById(id);
+I.top($('top'));
+const T=iso=>new Date(iso).getTime(), now=Date.now();
+const agenda=C.agendaUrl||I.wa('Hola, he visto la retransmisión y quiero agendar mi llamada');
+$('agenda').href=agenda; if(!C.agendaUrl) $('agenda').innerHTML=I.WA+'Agendar mi llamada';
+const cerrada=!I.preview&&now>T(C.replayFinISO);
+if(cerrada){
+  $('h').textContent='La retransmisión ya no está disponible';
+  $('hp').textContent='Estuvo abierta dos días y se ha retirado. Si te quedaste sin verla, escríbenos y te contamos cómo seguir.';
+  $('body').innerHTML=`<div class="shut">${I.sleeve(1,true)}<div><b>Se retiró el ${I.fecha(C.replayFinISO)}</b><p>La oferta del directo se puede consultar con el equipo de admisiones mientras siga abierta.</p><p style="margin-top:14px"><a class="btn" href="${I.wa('Hola, me perdí la retransmisión del directo')}">${I.WA}Escribir a ICON</a></p></div></div>`;
+  $('que').hidden=true;$('canjear').hidden=true;
+}else if(I.abierta('replay')){
+  $('body').innerHTML=`<div class="left"><span class="dot"></span>Se retira en <b id="t"></b></div><div class="cgrid"><div class="player" id="v"></div><aside class="side"><div class="nextc"><small>Cuando tengas la clave</small><b>Canjea tu asistente de IA</b><p>La clave se dice dentro del vídeo. Con ella desbloqueas en tu portal el asistente que elegiste.</p><a class="btn" href="${I.link('portal.html')}#asistentes">Ir a mi portal</a></div><div class="nextc"><small>La oferta del directo</small><b>Tiene fecha de cierre</b><p>Si quieres formarte con ICON, agenda tu llamada con admisiones.</p><a class="btn" href="${I.esc(agenda)}">Agendar mi llamada</a></div></aside></div>`;
+  I.player($('v'),C.videoReplay,'retransmisión del directo');
+  I.every(()=>{const p=I.parts(C.replayFinISO);$('t').textContent=`${p.d}d ${I.pad(p.h)}h ${I.pad(p.m)}m ${I.pad(p.s)}s`});
+}else{
+  $('h').textContent='Estamos subiendo la grabación';
+  $('hp').textContent='La retransmisión estará aquí dos días. Te avisamos por WhatsApp en cuanto se publique.';
+  $('body').innerHTML=`<div class="shut">${I.sleeve(1,true)}<div><b>Disponible el ${I.fecha(C.replayISO)}</b><p>Solo se verá en esta página y se retira el ${I.fecha(C.replayFinISO)} por la noche.</p><div class="t" id="t"></div></div></div>`;
+  I.every(()=>{const p=I.parts(C.replayISO);$('t').textContent=`${p.d}d ${I.pad(p.h)}h ${I.pad(p.m)}m ${I.pad(p.s)}s`});
+}
+I.help();
+}
+</script>
+</body>
+</html>
