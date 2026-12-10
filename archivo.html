@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Documento encriptado · ICON</title>
+<title>Kit encriptado · ICON</title>
 <meta name="claude:search" content="Página del documento encriptado que se entrega antes de un webinar de una escuela de negocio musical. El documento es una máquina jukebox precintada hasta el directo: mientras espera, el disco gira en silencio y las luces respiran; al introducir la contraseña que se da en el directo, la jukebox se mueve, suena una canción original y se descarga el kit. Debajo, la lista numerada de las seis herramientas del kit. Diseño oscuro y cálido.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -100,8 +100,8 @@
    <div class="notes" id="notes"></div>
   </div>
   <div class="tx">
-   <span class="eyebrow">Documento encriptado</span>
-   <h1 id="h">Tienes el documento. Te falta la contraseña.</h1>
+   <span class="eyebrow">Kit encriptado</span>
+   <h1 id="h">Tienes tu kit. Te falta la contraseña.</h1>
    <p id="sub">La contraseña se dice en el directo del lunes 28, a las 19:00. Cuando la tengas, vuelve aquí y mete la moneda.</p>
    <form class="pw" id="pw" autocomplete="off"><input id="pw-in" type="text" placeholder="Contraseña del directo" aria-label="Contraseña del directo" autocapitalize="characters" spellcheck="false"><button class="btn" type="submit">Abrir</button></form>
    <p class="msg" id="msg" role="status"></p>
@@ -123,7 +123,7 @@
 {
 const I=window.ICON,C=I.CONFIG,$=id=>document.getElementById(id);
 I.top($('top'));$('cal').href=I.calendar();
-if(I.nombre)$('h').textContent=`${I.nombre}, tienes el documento. Te falta la contraseña.`;
+if(I.nombre)$('h').textContent=`${I.nombre}, tienes tu kit. Te falta la contraseña.`;
 const KIT=[['PDF','El mapa del dinero de una canción','De la escucha al cobro: quién se queda cada parte.'],['WORD','Plantilla de split sheet','Para firmar en cada sesión y que nadie pierda su parte.'],['EXCEL','Calculadora de royalties','Cuánto genera tu música y cuánto te llega de verdad.'],['EXCEL','Presupuesto de concierto','Ingresos, gastos y margen de una fecha.'],['PDF','Guía de entidades de gestión','Cómo darte de alta y qué cobra cada una.'],['EXCEL','Calendario de lanzamiento 2027','Semana a semana, antes y después de publicar.']];
 $('tracks').innerHTML=KIT.map(([f,t,p])=>`<li><b>${t}</b><span>${p}</span><em>${f}</em></li>`).join('');
 
@@ -186,7 +186,7 @@ $('pw').addEventListener('submit',ev=>{
   const v=$('pw-in').value.trim().toUpperCase(),m=$('msg');
   if(v!==C.password.toUpperCase()){m.className='msg bad';m.textContent=v?'Contraseña incorrecta. Se dice en el directo.':'La contraseña se dice en el directo.';jb.classList.remove('shake');void jb.offsetWidth;jb.classList.add('shake');return}
   page.classList.add('open');play();
-  $('h').textContent='Documento abierto. El kit es tuyo.';$('sub').textContent=C.kitUrl?'Tu kit se está descargando mientras suena la jukebox.':'Ya puedes descargar las seis herramientas.';
+  $('h').textContent='Kit abierto. Es todo tuyo.';$('sub').textContent=C.kitUrl?'Tu kit se está descargando mientras suena la jukebox.':'Ya puedes descargar las seis herramientas.';
   m.className='msg good';m.innerHTML=C.kitUrl?`¿No empieza la descarga? <a class="btn" href="${I.esc(C.kitUrl)}" download target="_blank" rel="noopener">Descargar el kit</a>`:'Contraseña correcta.';
   setTimeout(descargar,1400);
 });

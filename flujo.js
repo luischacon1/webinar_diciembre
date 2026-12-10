@@ -13,7 +13,7 @@ window.ICON = (function(){
     password:     'ICON2027',       // OJO: en producción, validar en servidor
     videoPortal:'', videoCapsula1:'', videoCapsula2:'',   // URLs de embed
     replayISO:    '2026-12-29T12:00:00+01:00',  // se publica la retransmisión (la hora la confirma Luis)
-    replayFinISO: '2026-12-30T23:59:00+01:00',  // se retira: está disponible dos días
+    replayFinISO: '2026-12-31T00:00:00+01:00',  // se retira el 31 a las 00:00
     videoReplay:  '',               // URL de embed de la retransmisión
     agendaUrl:    '',               // calendario para agendar la llamada de la oferta
   };
@@ -52,7 +52,7 @@ window.ICON = (function(){
     const R=[
       {k:'capsula1',t:'Cápsula 1 · El mapa de la industria y el flujo del dinero de una canción',d:'Quién hace qué y cómo cobra cada uno.'},
       {k:'capsula2',t:'Cápsula 2 · Por qué 2027 es el mejor año para intentar vivir de la música',d:'Lo que está pasando ahora y lo que significa para ti.'},
-      {k:'directo', t:'El directo · De dónde sale el dinero en la música',d:'Aquí se da la contraseña del documento y de tu asistente.'},
+      {k:'directo', t:'El directo · De dónde sale el dinero en la música',d:'Aquí se da la contraseña de tu kit y de tu asistente.'},
     ];
     el.innerHTML=R.map(r=>{
       const [d,m]=dm(CONFIG[r.k+'ISO']); let cls,lab,href=null;
