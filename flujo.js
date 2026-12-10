@@ -52,7 +52,7 @@ window.ICON = (function(){
     const R=[
       {k:'capsula1',t:'Cápsula 1 · El mapa de la industria y el flujo del dinero de una canción',d:'Quién hace qué y cómo cobra cada uno.'},
       {k:'capsula2',t:'Cápsula 2 · Por qué 2027 es el mejor año para intentar vivir de la música',d:'Lo que está pasando ahora y lo que significa para ti.'},
-      {k:'directo', t:'El directo · De dónde sale el dinero en la música',d:'Aquí se da la contraseña del documento y de tu asistente.'},
+      {k:'directo', t:'El directo · De dónde sale el dinero en la música',d:'Aquí se da la contraseña de tu kit y de tu asistente.'},
     ];
     el.innerHTML=R.map(r=>{
       const [d,m]=dm(CONFIG[r.k+'ISO']); let cls,lab,href=null;

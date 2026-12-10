@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cápsula 1 · ICON</title>
-<meta name="claude:search" content="Primera cápsula de vídeo previa a un webinar de una escuela de negocio musical: el mapa de la industria y el camino del dinero de una canción. Tras el vídeo, la persona pide por WhatsApp un documento encriptado gratuito cuya contraseña se da en el directo. Diseño oscuro y cálido con luces de concierto, el paso siguiente junto al vídeo y el programa en forma de entradas.">
+<meta name="claude:search" content="Primera cápsula de vídeo previa a un webinar de una escuela de negocio musical: el mapa de la industria y el camino del dinero de una canción. Tras el vídeo, la persona pide por WhatsApp su kit encriptado gratuito cuya contraseña se da en el directo. Diseño oscuro y cálido con luces de concierto, el paso siguiente junto al vídeo y el programa en forma de entradas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="flujo.css"><link rel="stylesheet" href="capsula.css">
@@ -24,7 +24,7 @@
 const I=window.ICON,C=I.CONFIG,$=id=>document.getElementById(id);
 I.top($('top'));
 if(I.abierta('capsula1')){
-  $('body').innerHTML=`<div class="cgrid"><div class="player" id="v"></div><aside class="side"><div class="nextc"><small>Cuando termines el vídeo</small><b>Tienes un paso que dar</b><p>Pide el documento encriptado. Sí, es gratis. Te llega por WhatsApp.</p><a class="btn" href="${I.wa('Hola, quiero el documento encriptado de la Cápsula 1')}">${I.WA}Pedir el documento encriptado</a></div></aside></div>`;
+  $('body').innerHTML=`<div class="cgrid"><div class="player" id="v"></div><aside class="side"><div class="nextc"><small>Cuando termines el vídeo</small><b>Tienes un paso que dar</b><p>Pide tu kit encriptado. Sí, es gratis. Te llega por WhatsApp.</p><a class="btn" href="${I.wa('Hola, quiero el kit encriptado')}">${I.WA}Pedir mi kit encriptado</a></div></aside></div>`;
   I.player($('v'),C.videoCapsula1,'cápsula 1');
 }else{
   $('body').innerHTML=`<div class="shut">${I.sleeve(1,true)}<div><b>Esta cápsula todavía no está abierta</b><p>Se abre el ${I.fecha(C.capsula1ISO)} a las 19:00. Te avisamos por WhatsApp.</p><div class="t" id="t"></div></div></div>`;
