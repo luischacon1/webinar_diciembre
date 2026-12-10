@@ -13,7 +13,7 @@ window.ICON = (function(){
     password:     'ICON2027',       // OJO: en producción, validar en servidor
     videoPortal:'', videoCapsula1:'', videoCapsula2:'',   // URLs de embed
     replayISO:    '2026-12-29T12:00:00+01:00',  // se publica la retransmisión (la hora la confirma Luis)
-    replayFinISO: '2026-12-30T23:59:00+01:00',  // se retira: está disponible dos días
+    replayFinISO: '2026-12-31T00:00:00+01:00',  // se retira el 31 a las 00:00
     videoReplay:  '',               // URL de embed de la retransmisión
     agendaUrl:    '',               // calendario para agendar la llamada de la oferta
   };
